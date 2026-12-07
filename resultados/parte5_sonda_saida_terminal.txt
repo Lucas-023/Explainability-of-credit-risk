@@ -1,0 +1,19 @@
+Running as unit: run-r484edd39b93b4c06bdf578fd9f47cfda.scope; invocation ID: 5a547a6fae89430f8b4cb289a20aaa82
+Bloco C2 — sonda do path
+  aquecimento (n = 1.000, ms): antes [157, 162, 160, 145, 158]  depois [161, 159, 150, 161, 146]
+  path n=20        43.5 ms por chamada    2.177 ms por empresa
+  path n=40        88.7 ms por chamada    2.217 ms por empresa
+  path n=60       129.8 ms por chamada    2.163 ms por empresa
+  path n=80       135.0 ms por chamada    1.688 ms por empresa
+  path n=100      119.6 ms por chamada    1.196 ms por empresa
+  path n=150      123.0 ms por chamada    0.820 ms por empresa
+  path n=200      139.4 ms por chamada    0.697 ms por empresa
+  path n=300      143.9 ms por chamada    0.480 ms por empresa
+  path n=500      149.4 ms por chamada    0.299 ms por empresa
+  path n=1000     160.9 ms por chamada    0.161 ms por empresa
+  path n=2000     189.9 ms por chamada    0.095 ms por empresa
+  path n=5000     272.2 ms por chamada    0.054 ms por empresa
+  shap_mode (ms por chamada; dif = maior diferença absoluta vs NoPreCalc)
+    Auto        {20: '45 ms (dif 0.0e+00)', 61: '133 ms (dif 0.0e+00)', 62: '140 ms (dif 0.0e+00)', 1000: '161 ms (dif 0.0e+00)'}
+    NoPreCalc   {20: '45 ms (dif 0.0e+00)', 61: '132 ms (dif 0.0e+00)', 62: '135 ms (dif 0.0e+00)', 1000: '2182 ms (dif 0.0e+00)'}
+    UsePreCalc  {20: '133 ms (dif 0.0e+00)', 61: '135 ms (dif 0.0e+00)', 62: '139 ms (dif 0.0e+00)', 1000: '160 ms (dif 0.0e+00)'}

@@ -1,0 +1,58 @@
+== Distribuição do risco previsto no teste ==
+{5: 0.0527, 10: 0.0645, 25: 0.1005, 50: 0.1798, 75: 0.3296, 90: 0.5348, 95: 0.6566} média 0.2431
+
+== Caso baixo (p10): solicitação S0007173 ==
+  prob 0.0645 | log-odds -2.675 | base -1.370 | erro aditividade 4.4e-16 | rótulo observado 0
+  grupo de calibração 1: previsto médio 0.076, observado 0.063
+  janela centrada (270 vizinhos, risco 0.053–0.076): previsto médio 0.065, observado 0.041 (EP 0.012)
+  top-3 path ['valor_solicitado', 'receita_mensal', 'comprometimento_receita'] | top-3 interv ['valor_solicitado', 'receita_mensal', 'comprometimento_receita']
+  spearman_abs=0.982, spearman_sinal=0.995, jaccard_top3=1.000, sinal_top5=1.000, dif_rel_l1=0.142
+                feature      valor  percentil_ou_freq_treino  phi_path  phi_interv  multiplicador_chance direcao
+       valor_solicitado 147401.920                     0.989     1.017       1.210                 2.766 aumenta
+         receita_mensal 154183.840                     0.996    -0.545      -0.656                 0.580   reduz
+comprometimento_receita      0.010                     0.045    -0.500      -0.510                 0.606   reduz
+            saldo_medio  83737.090                     0.991    -0.398      -0.477                 0.671   reduz
+    variacao_receita_3m      0.180                     0.816    -0.305      -0.303                 0.737   reduz
+   demais (14 features)        NaN                       NaN    -0.575      -0.575                 0.563   reduz
+
+== Caso intermediario (p50): solicitação S0016371 ==
+  prob 0.1797 | log-odds -1.518 | base -1.370 | erro aditividade 1.3e-15 | rótulo observado 0
+  grupo de calibração 4: previsto médio 0.161, observado 0.152
+  janela centrada (270 vizinhos, risco 0.160–0.199): previsto médio 0.180, observado 0.181 (EP 0.023)
+  top-3 path ['variacao_receita_3m', 'comprometimento_receita', 'atrasos_12m'] | top-3 interv ['variacao_receita_3m', 'comprometimento_receita', 'valor_solicitado']
+  spearman_abs=0.991, spearman_sinal=0.998, jaccard_top3=0.500, sinal_top5=1.000, dif_rel_l1=0.178
+                feature    valor  percentil_ou_freq_treino  phi_path  phi_interv  multiplicador_chance direcao
+    variacao_receita_3m   -0.150                     0.149     0.365       0.351                 1.440 aumenta
+comprometimento_receita    0.051                     0.359    -0.332      -0.335                 0.717   reduz
+            atrasos_12m    0.000                     0.331    -0.305      -0.288                 0.737   reduz
+       valor_solicitado 6732.470                     0.224    -0.200      -0.313                 0.819   reduz
+            saldo_medio 4687.820                     0.301     0.136       0.185                 1.146 aumenta
+   demais (14 features)      NaN                       NaN     0.187       0.243                 1.206 aumenta
+
+== Caso alto (p90): solicitação S0005455 ==
+  prob 0.5347 | log-odds 0.139 | base -1.370 | erro aditividade 4.4e-16 | rótulo observado 0
+  grupo de calibração 8: previsto médio 0.448, observado 0.444
+  janela centrada (270 vizinhos, risco 0.426–0.643): previsto médio 0.524, observado 0.507 (EP 0.030)
+  top-3 path ['atrasos_12m', 'variacao_receita_3m', 'margem_liquida'] | top-3 interv ['atrasos_12m', 'variacao_receita_3m', 'margem_liquida']
+  spearman_abs=0.968, spearman_sinal=0.984, jaccard_top3=1.000, sinal_top5=1.000, dif_rel_l1=0.098
+               feature    valor  percentil_ou_freq_treino  phi_path  phi_interv  multiplicador_chance direcao
+           atrasos_12m    1.000                     0.791     0.413       0.407                 1.511 aumenta
+   variacao_receita_3m   -0.145                     0.156     0.338       0.344                 1.401 aumenta
+        margem_liquida    0.116                     0.234     0.226       0.219                 1.254 aumenta
+despesas_fixas_mensais 1763.860                     0.161     0.167       0.169                 1.182 aumenta
+        receita_mensal 9145.940                     0.252     0.164       0.201                 1.178 aumenta
+  demais (14 features)      NaN                       NaN     0.200       0.162                 1.222 aumenta
+
+== Calibração no teste: ECE = 0.0255 ==
+         n  prob_min  prob_max  prob_media  taxa_observada  erro_padrao  diferenca
+grupo                                                                             
+0      270     0.014     0.064       0.049           0.033        0.011     -0.016
+1      270     0.064     0.088       0.076           0.063        0.015     -0.013
+2      270     0.088     0.116       0.101           0.063        0.015     -0.038
+3      270     0.116     0.142       0.128           0.119        0.020     -0.010
+4      270     0.142     0.180       0.161           0.152        0.022     -0.009
+5      270     0.180     0.225       0.201           0.270        0.027      0.070
+6      270     0.225     0.288       0.255           0.226        0.025     -0.029
+7      270     0.289     0.375       0.330           0.381        0.030      0.052
+8      270     0.376     0.535       0.448           0.444        0.030     -0.003
+9      270     0.536     0.952       0.682           0.696        0.028      0.014

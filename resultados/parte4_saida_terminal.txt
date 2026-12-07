@@ -1,0 +1,106 @@
+Running as unit: run-rf31d7c669d834d918a18717741487552.scope; invocation ID: 4c2d72f219df40ecb6f9eec4dc08c2e9
+== Validação ==
+rejeição por δ: {'0.01': 0.0, '0.05': 0.026, '0.1': 0.074}
+Spearman mediano 50 vs 200 perturbações: diferença 0.0018 -> N = 50
+                                0.01  0.05   0.1
+idêntica                       0.393 0.014 0.000
+mudou, mesma história          0.554 0.857 0.823
+esperado: previsão mudou       0.000 0.000 0.013
+esperado: quase empate         0.053 0.111 0.123
+zona cinza                     0.000 0.012 0.025
+problemático: sinal invertido  0.000 0.000 0.000
+problemático: top-3 sem empate 0.000 0.006 0.016
+
+== Bloco A: repetição (diferença absoluta máxima nos phi) ==
+{
+ "path": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "path_threads": {
+  "1": 0.0,
+  "2": 0.0,
+  "8": 0.0
+ },
+ "interv": [
+  0.0,
+  0.0,
+  0.0
+ ]
+}
+
+== Rejeição no teste == {'0.01': 0.03, '0.05': 0.087, '0.1': 0.145}
+
+== 200 casos: resumo por método e δ ==
+-- path
+                                               0.01      0.05       0.1
+n                                         10000.000 10000.000 10000.000
+frac_identica                                 0.384     0.011     0.000
+arvores_trocadas_mediana                      1.000     5.000    11.000
+abs_ds_mediana                                0.005     0.035     0.061
+spearman_abs_mediana                          1.000     0.986     0.970
+spearman_abs_p10                              0.988     0.953     0.914
+spearman_abs_mediana_entre_as_que_mudaram     0.996     0.986     0.970
+jaccard_top3_media                            0.987     0.948     0.910
+sinal_top5_media                              1.000     1.000     1.000
+dif_rel_l1_mediana                            0.005     0.041     0.078
+frac_top3_mudou                               0.026     0.104     0.179
+frac_texto_igual                              0.968     0.862     0.770
+frac_problematico                             0.000     0.001     0.006
+                                0.01  0.05   0.1
+idêntica                       0.384 0.011 0.000
+mudou, mesma história          0.590 0.886 0.820
+esperado: previsão mudou       0.000 0.005 0.023
+esperado: quase empate         0.026 0.095 0.130
+zona cinza                     0.000 0.003 0.020
+problemático: sinal invertido  0.000 0.000 0.000
+problemático: top-3 sem empate 0.000 0.001 0.006
+-- interv
+                                               0.01      0.05       0.1
+n                                         10000.000 10000.000 10000.000
+frac_identica                                 0.384     0.011     0.000
+arvores_trocadas_mediana                      1.000     5.000    11.000
+abs_ds_mediana                                0.005     0.035     0.061
+spearman_abs_mediana                          1.000     0.988     0.970
+spearman_abs_p10                              0.988     0.953     0.919
+spearman_abs_mediana_entre_as_que_mudaram     0.996     0.988     0.970
+jaccard_top3_media                            0.988     0.948     0.911
+sinal_top5_media                              1.000     1.000     1.000
+dif_rel_l1_mediana                            0.005     0.040     0.076
+frac_top3_mudou                               0.024     0.103     0.177
+frac_texto_igual                              0.944     0.840     0.746
+frac_problematico                             0.000     0.001     0.007
+                                0.01  0.05   0.1
+idêntica                       0.384 0.011 0.000
+mudou, mesma história          0.591 0.886 0.823
+esperado: previsão mudou       0.000 0.005 0.023
+esperado: quase empate         0.024 0.090 0.128
+zona cinza                     0.000 0.007 0.018
+problemático: sinal invertido  0.000 0.000 0.000
+problemático: top-3 sem empate 0.000 0.001 0.007
+
+casos com alguma perturbação problemática (path, 5%): 0.020
+régua path x interv (mesmos 200 casos): {'spearman_abs_mediana': 0.973, 'jaccard_top3_media': 0.841, 'dif_rel_l1_mediana': 0.132}
+
+== Três casos (path, δ = 5%; interv entre parênteses) ==
+baixo: idêntica 0.00 | Spearman 0.995 (0.989) | top-3 mudou 0.00 (0.48) | texto igual 1.00 (0.86) | problemático 0.00 (0.00) | |Δs| 0.043 | árvores 5 | folga 3º-4º 0.102
+   classes path: {'mudou, mesma história': 1.0}
+   entram no top-3: {}
+   δ=0.01: Spearman 0.998, top-3 mudou 0.00, problemático 0.00
+   δ=0.05: Spearman 0.995, top-3 mudou 0.00, problemático 0.00
+   δ=0.10: Spearman 0.988, top-3 mudou 0.00, problemático 0.00
+intermediario: idêntica 0.02 | Spearman 0.979 (0.989) | top-3 mudou 0.00 (0.02) | texto igual 1.00 (1.00) | problemático 0.00 (0.00) | |Δs| 0.017 | árvores 7 | folga 3º-4º 0.106
+   classes path: {'idêntica': 0.02, 'mudou, mesma história': 0.98}
+   entram no top-3: {}
+   δ=0.01: Spearman 0.998, top-3 mudou 0.00, problemático 0.00
+   δ=0.05: Spearman 0.979, top-3 mudou 0.00, problemático 0.00
+   δ=0.10: Spearman 0.966, top-3 mudou 0.00, problemático 0.00
+alto: idêntica 0.00 | Spearman 0.989 (0.984) | top-3 mudou 0.00 (0.00) | texto igual 0.40 (0.64) | problemático 0.00 (0.00) | |Δs| 0.032 | árvores 7 | folga 3º-4º 0.059
+   classes path: {'mudou, mesma história': 1.0}
+   entram no top-3: {}
+   δ=0.01: Spearman 0.998, top-3 mudou 0.00, problemático 0.00
+   δ=0.05: Spearman 0.989, top-3 mudou 0.00, problemático 0.00
+   δ=0.10: Spearman 0.956, top-3 mudou 0.00, problemático 0.00
+
+== Tempos == {'preparo_referencia_s': 0.042, 'validacao_s': 18.237, 'repeticao_s': 0.812, 'perturbacao_teste_s': 1003.716, 'explicacao_por_perturbacao_path_ms': 2.169, 'explicacao_por_perturbacao_interv_ms': 27.617}

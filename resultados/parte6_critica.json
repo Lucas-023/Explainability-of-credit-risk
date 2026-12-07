@@ -1,0 +1,138 @@
+{
+  "escolhas": {
+    "metodo": "path-dependent (log-odds)",
+    "n_casos_teste": 200,
+    "semente_amostra": 20261117,
+    "k_texto": 5,
+    "na_formula": [
+      "divida_atual",
+      "receita_mensal",
+      "atrasos_12m",
+      "comprometimento_receita",
+      "variacao_receita_3m",
+      "volatilidade_receita_6m",
+      "margem_liquida",
+      "saldo_medio",
+      "valor_solicitado",
+      "taxa_chargeback_90d",
+      "tempo_atividade_meses",
+      "relacionamento_meses"
+    ],
+    "fora_da_formula": [
+      "despesas_fixas_mensais",
+      "ticket_medio",
+      "setor",
+      "percentual_vendas_cartao",
+      "prazo_meses",
+      "canal_origem",
+      "consultas_credito_6m"
+    ]
+  },
+  "amostra_200": {
+    "n": 200,
+    "media_abs_phi": {
+      "comprometimento_receita": 0.4496,
+      "atrasos_12m": 0.3996,
+      "variacao_receita_3m": 0.2458,
+      "valor_solicitado": 0.2331,
+      "divida_atual": 0.2048,
+      "saldo_medio": 0.1908,
+      "margem_liquida": 0.1729,
+      "receita_mensal": 0.131,
+      "volatilidade_receita_6m": 0.1036,
+      "despesas_fixas_mensais": 0.0654,
+      "relacionamento_meses": 0.0552,
+      "ticket_medio": 0.0275,
+      "setor": 0.0268,
+      "percentual_vendas_cartao": 0.0253,
+      "tempo_atividade_meses": 0.0209,
+      "taxa_chargeback_90d": 0.0209,
+      "prazo_meses": 0.014,
+      "consultas_credito_6m": 0.0134,
+      "canal_origem": 0.0125
+    },
+    "frac_abs_phi_fora_agregada": 0.07667754324334433,
+    "frac_abs_phi_fora_por_caso": {
+      "mediana": 0.07424436387279995,
+      "p90": 0.12643070097670436,
+      "max": 0.20723359693210475
+    },
+    "frac_casos_com_fora_no_top5": 0.095,
+    "frac_casos_com_fora_no_top3": 0.005,
+    "quais_no_top5": {
+      "despesas_fixas_mensais": 0.06,
+      "ticket_medio": 0.04,
+      "setor": 0.0,
+      "percentual_vendas_cartao": 0.0,
+      "prazo_meses": 0.0,
+      "canal_origem": 0.0,
+      "consultas_credito_6m": 0.0
+    }
+  },
+  "teste_inteiro": {
+    "n": 2700,
+    "media_abs_phi": {
+      "comprometimento_receita": 0.4229,
+      "atrasos_12m": 0.3771,
+      "variacao_receita_3m": 0.2482,
+      "valor_solicitado": 0.2331,
+      "divida_atual": 0.2068,
+      "saldo_medio": 0.1966,
+      "margem_liquida": 0.1806,
+      "receita_mensal": 0.1245,
+      "volatilidade_receita_6m": 0.1114,
+      "despesas_fixas_mensais": 0.0608,
+      "relacionamento_meses": 0.0599,
+      "ticket_medio": 0.0287,
+      "setor": 0.027,
+      "percentual_vendas_cartao": 0.0249,
+      "tempo_atividade_meses": 0.022,
+      "taxa_chargeback_90d": 0.0216,
+      "prazo_meses": 0.0146,
+      "canal_origem": 0.0123,
+      "consultas_credito_6m": 0.0123
+    },
+    "frac_abs_phi_fora_agregada": 0.07573085346863866,
+    "frac_abs_phi_fora_por_caso": {
+      "mediana": 0.07244474960964527,
+      "p90": 0.12239784218458208,
+      "max": 0.25793797829523674
+    },
+    "frac_casos_com_fora_no_top5": 0.06777777777777778,
+    "frac_casos_com_fora_no_top3": 0.0033333333333333335,
+    "quais_no_top5": {
+      "despesas_fixas_mensais": 0.0437037037037037,
+      "ticket_medio": 0.022222222222222223,
+      "setor": 0.00037037037037037035,
+      "percentual_vendas_cartao": 0.0014814814814814814,
+      "prazo_meses": 0.00037037037037037035,
+      "canal_origem": 0.0,
+      "consultas_credito_6m": 0.0007407407407407407
+    }
+  },
+  "tres_casos": {
+    "baixo": {
+      "id": "S0007173",
+      "frac_abs_phi_fora": 0.0943528565211756,
+      "fora_no_top5": []
+    },
+    "intermediario": {
+      "id": "S0016371",
+      "frac_abs_phi_fora": 0.07056213652555217,
+      "fora_no_top5": []
+    },
+    "alto": {
+      "id": "S0005455",
+      "frac_abs_phi_fora": 0.1385034093689982,
+      "fora_no_top5": [
+        "despesas_fixas_mensais"
+      ]
+    }
+  },
+  "correlacoes_treino_spearman": {
+    "despesas/receita x margem": -0.43635644061339135,
+    "despesas x receita (porte)": 0.911551968828028,
+    "consultas x comprometimento": 0.3654460781216857,
+    "consultas x atrasos": 0.18900678186695946
+  }
+}

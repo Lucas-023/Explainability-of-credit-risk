@@ -1,0 +1,720 @@
+{
+  "escolhas_declaradas": {
+    "deltas": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "delta_principal": 0.05,
+    "n_perturbacoes": 50,
+    "perturbacao": "monetárias x(1+e); frações x + e*DP_treino; meses x(1+e) arredondado; e ~ U(-δ, δ); fixas: setor, canal, prazo, atrasos, consultas; corte no domínio; rejeição pelas 5 regras",
+    "dp_treino_fracoes": {
+      "variacao_receita_3m": 0.1702167816854084,
+      "volatilidade_receita_6m": 0.08183248169844617,
+      "margem_liquida": 0.10046091366246024,
+      "comprometimento_receita": 0.09401225203183701,
+      "percentual_vendas_cartao": 0.18030141000560884,
+      "taxa_chargeback_90d": 0.01496352578964643
+    },
+    "limiares": {
+      "ds_igual": 0.05,
+      "ds_grande": 0.2,
+      "phi_sinal": 0.1,
+      "empate": 0.05
+    },
+    "ordem_classificacao": [
+      "idêntica",
+      "mudou, mesma história",
+      "esperado: previsão mudou",
+      "esperado: quase empate",
+      "zona cinza",
+      "problemático: sinal invertido",
+      "problemático: top-3 sem empate"
+    ],
+    "interventional": "treino completo como referência; todos os δ e casos, mesmas versões do path",
+    "n_casos_teste": 200,
+    "semente": 20261117
+  },
+  "validacao": {
+    "rejeicao_por_delta": {
+      "0.01": 0.0,
+      "0.05": 0.0265,
+      "0.1": 0.0745
+    },
+    "dif_mediana_spearman_50_vs_200": 0.0017543859649122862,
+    "n_perturbacoes_usado": 50,
+    "classes_por_delta_path": {
+      "0.01": {
+        "idêntica": 0.393,
+        "mudou, mesma história": 0.554,
+        "esperado: previsão mudou": 0.0,
+        "esperado: quase empate": 0.053,
+        "zona cinza": 0.0,
+        "problemático: sinal invertido": 0.0,
+        "problemático: top-3 sem empate": 0.0
+      },
+      "0.05": {
+        "idêntica": 0.014,
+        "mudou, mesma história": 0.857,
+        "esperado: previsão mudou": 0.0,
+        "esperado: quase empate": 0.111,
+        "zona cinza": 0.012,
+        "problemático: sinal invertido": 0.0,
+        "problemático: top-3 sem empate": 0.006
+      },
+      "0.1": {
+        "idêntica": 0.0,
+        "mudou, mesma história": 0.823,
+        "esperado: previsão mudou": 0.013,
+        "esperado: quase empate": 0.123,
+        "zona cinza": 0.025,
+        "problemático: sinal invertido": 0.0,
+        "problemático: top-3 sem empate": 0.016
+      }
+    }
+  },
+  "repeticao": {
+    "path": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "path_threads": {
+      "1": 0.0,
+      "2": 0.0,
+      "8": 0.0
+    },
+    "interv": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "rejeicao_teste_por_delta": {
+    "0.01": 0.029935992122107336,
+    "0.05": 0.08683281004709577,
+    "0.1": 0.14527845036319612
+  },
+  "resumo_200_casos": {
+    "path": {
+      "0.01": {
+        "n": 10000,
+        "frac_identica": 0.3842,
+        "arvores_trocadas_mediana": 1.0,
+        "abs_ds_mediana": 0.004820143357714635,
+        "spearman_abs_mediana": 1.0,
+        "spearman_abs_p10": 0.987719298245614,
+        "spearman_abs_mediana_entre_as_que_mudaram": 0.9964912280701754,
+        "jaccard_top3_media": 0.9872,
+        "sinal_top5_media": 1.0,
+        "dif_rel_l1_mediana": 0.005327137790784337,
+        "frac_top3_mudou": 0.0256,
+        "frac_texto_igual": 0.968,
+        "frac_problematico": 0.0,
+        "classes": {
+          "idêntica": 0.3842,
+          "mudou, mesma história": 0.5902,
+          "esperado: previsão mudou": 0.0,
+          "esperado: quase empate": 0.0256,
+          "zona cinza": 0.0,
+          "problemático: sinal invertido": 0.0,
+          "problemático: top-3 sem empate": 0.0
+        }
+      },
+      "0.05": {
+        "n": 10000,
+        "frac_identica": 0.0106,
+        "arvores_trocadas_mediana": 5.0,
+        "abs_ds_mediana": 0.03542567733722213,
+        "spearman_abs_mediana": 0.9859649122807018,
+        "spearman_abs_p10": 0.9526315789473684,
+        "spearman_abs_mediana_entre_as_que_mudaram": 0.9859649122807018,
+        "jaccard_top3_media": 0.94815,
+        "sinal_top5_media": 1.0,
+        "dif_rel_l1_mediana": 0.04125477334406236,
+        "frac_top3_mudou": 0.1037,
+        "frac_texto_igual": 0.8624,
+        "frac_problematico": 0.001,
+        "classes": {
+          "idêntica": 0.0106,
+          "mudou, mesma história": 0.8857,
+          "esperado: previsão mudou": 0.005,
+          "esperado: quase empate": 0.0947,
+          "zona cinza": 0.003,
+          "problemático: sinal invertido": 0.0,
+          "problemático: top-3 sem empate": 0.001
+        }
+      },
+      "0.1": {
+        "n": 10000,
+        "frac_identica": 0.0004,
+        "arvores_trocadas_mediana": 11.0,
+        "abs_ds_mediana": 0.06075848633032012,
+        "spearman_abs_mediana": 0.9701754385964911,
+        "spearman_abs_p10": 0.9140350877192982,
+        "spearman_abs_mediana_entre_as_que_mudaram": 0.9701754385964911,
+        "jaccard_top3_media": 0.91035,
+        "sinal_top5_media": 0.9999,
+        "dif_rel_l1_mediana": 0.07848864482059997,
+        "frac_top3_mudou": 0.179,
+        "frac_texto_igual": 0.7699,
+        "frac_problematico": 0.0063,
+        "classes": {
+          "idêntica": 0.0004,
+          "mudou, mesma história": 0.8204,
+          "esperado: previsão mudou": 0.023,
+          "esperado: quase empate": 0.1303,
+          "zona cinza": 0.0196,
+          "problemático: sinal invertido": 0.0002,
+          "problemático: top-3 sem empate": 0.0061
+        }
+      }
+    },
+    "interv": {
+      "0.01": {
+        "n": 10000,
+        "frac_identica": 0.3842,
+        "arvores_trocadas_mediana": 1.0,
+        "abs_ds_mediana": 0.004820143357714635,
+        "spearman_abs_mediana": 1.0,
+        "spearman_abs_p10": 0.987719298245614,
+        "spearman_abs_mediana_entre_as_que_mudaram": 0.9964912280701754,
+        "jaccard_top3_media": 0.9878,
+        "sinal_top5_media": 1.0,
+        "dif_rel_l1_mediana": 0.005235529521435368,
+        "frac_top3_mudou": 0.0244,
+        "frac_texto_igual": 0.944,
+        "frac_problematico": 0.0,
+        "classes": {
+          "idêntica": 0.3842,
+          "mudou, mesma história": 0.5914,
+          "esperado: previsão mudou": 0.0002,
+          "esperado: quase empate": 0.0242,
+          "zona cinza": 0.0,
+          "problemático: sinal invertido": 0.0,
+          "problemático: top-3 sem empate": 0.0
+        }
+      },
+      "0.05": {
+        "n": 10000,
+        "frac_identica": 0.0106,
+        "arvores_trocadas_mediana": 5.0,
+        "abs_ds_mediana": 0.03542567733722213,
+        "spearman_abs_mediana": 0.987719298245614,
+        "spearman_abs_p10": 0.9526315789473684,
+        "spearman_abs_mediana_entre_as_que_mudaram": 0.987719298245614,
+        "jaccard_top3_media": 0.9484,
+        "sinal_top5_media": 1.0,
+        "dif_rel_l1_mediana": 0.03962872716751785,
+        "frac_top3_mudou": 0.1032,
+        "frac_texto_igual": 0.84,
+        "frac_problematico": 0.0014,
+        "classes": {
+          "idêntica": 0.0106,
+          "mudou, mesma história": 0.8862,
+          "esperado: previsão mudou": 0.0051,
+          "esperado: quase empate": 0.0896,
+          "zona cinza": 0.0071,
+          "problemático: sinal invertido": 0.0,
+          "problemático: top-3 sem empate": 0.0014
+        }
+      },
+      "0.1": {
+        "n": 10000,
+        "frac_identica": 0.0004,
+        "arvores_trocadas_mediana": 11.0,
+        "abs_ds_mediana": 0.06075848633032012,
+        "spearman_abs_mediana": 0.9701754385964911,
+        "spearman_abs_p10": 0.9192982456140351,
+        "spearman_abs_mediana_entre_as_que_mudaram": 0.9701754385964911,
+        "jaccard_top3_media": 0.91141,
+        "sinal_top5_media": 0.9999399999999999,
+        "dif_rel_l1_mediana": 0.07556664310350478,
+        "frac_top3_mudou": 0.177,
+        "frac_texto_igual": 0.7459,
+        "frac_problematico": 0.0072,
+        "classes": {
+          "idêntica": 0.0004,
+          "mudou, mesma história": 0.8226,
+          "esperado: previsão mudou": 0.0234,
+          "esperado: quase empate": 0.1282,
+          "zona cinza": 0.0182,
+          "problemático: sinal invertido": 0.0,
+          "problemático: top-3 sem empate": 0.0072
+        }
+      }
+    }
+  },
+  "casos_com_alguma_problematica_path_5pct": 0.02,
+  "regua_path_vs_interv": {
+    "spearman_abs_mediana": 0.9728070175438596,
+    "jaccard_top3_media": 0.841,
+    "dif_rel_l1_mediana": 0.1319176553076359
+  },
+  "tres_casos": {
+    "baixo": {
+      "path": {
+        "0.01": {
+          "n": 50,
+          "frac_identica": 0.14,
+          "arvores_trocadas_mediana": 1.0,
+          "abs_ds_mediana": 0.02200158210820069,
+          "spearman_abs_mediana": 0.9982456140350877,
+          "spearman_abs_p10": 0.9964912280701754,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.9982456140350877,
+          "jaccard_top3_media": 1.0,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.01176326739222135,
+          "frac_top3_mudou": 0.0,
+          "frac_texto_igual": 1.0,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.14,
+            "mudou, mesma história": 0.86,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.0,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        },
+        "0.05": {
+          "n": 50,
+          "frac_identica": 0.0,
+          "arvores_trocadas_mediana": 5.0,
+          "abs_ds_mediana": 0.04308376585139784,
+          "spearman_abs_mediana": 0.9947368421052631,
+          "spearman_abs_p10": 0.9840350877192982,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.9947368421052631,
+          "jaccard_top3_media": 1.0,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.028572196993550777,
+          "frac_top3_mudou": 0.0,
+          "frac_texto_igual": 1.0,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.0,
+            "mudou, mesma história": 1.0,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.0,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        },
+        "0.1": {
+          "n": 50,
+          "frac_identica": 0.0,
+          "arvores_trocadas_mediana": 11.0,
+          "abs_ds_mediana": 0.046058207626505254,
+          "spearman_abs_mediana": 0.987719298245614,
+          "spearman_abs_p10": 0.9666666666666668,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.987719298245614,
+          "jaccard_top3_media": 1.0,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.05251947514591389,
+          "frac_top3_mudou": 0.0,
+          "frac_texto_igual": 0.92,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.0,
+            "mudou, mesma história": 1.0,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.0,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        }
+      },
+      "interv": {
+        "0.01": {
+          "n": 50,
+          "frac_identica": 0.14,
+          "arvores_trocadas_mediana": 1.0,
+          "abs_ds_mediana": 0.02200158210820069,
+          "spearman_abs_mediana": 0.9982456140350877,
+          "spearman_abs_p10": 0.9980701754385964,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.9982456140350877,
+          "jaccard_top3_media": 0.92,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.009689964938123557,
+          "frac_top3_mudou": 0.16,
+          "frac_texto_igual": 1.0,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.14,
+            "mudou, mesma história": 0.7,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.16,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        },
+        "0.05": {
+          "n": 50,
+          "frac_identica": 0.0,
+          "arvores_trocadas_mediana": 5.0,
+          "abs_ds_mediana": 0.04308376585139784,
+          "spearman_abs_mediana": 0.9894736842105263,
+          "spearman_abs_p10": 0.9824561403508772,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.9894736842105263,
+          "jaccard_top3_media": 0.76,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.027009993777799418,
+          "frac_top3_mudou": 0.48,
+          "frac_texto_igual": 0.86,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.0,
+            "mudou, mesma história": 0.52,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.48,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        },
+        "0.1": {
+          "n": 50,
+          "frac_identica": 0.0,
+          "arvores_trocadas_mediana": 11.0,
+          "abs_ds_mediana": 0.046058207626505254,
+          "spearman_abs_mediana": 0.9815789473684211,
+          "spearman_abs_p10": 0.9664912280701755,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.9815789473684211,
+          "jaccard_top3_media": 0.73,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.04782724872535013,
+          "frac_top3_mudou": 0.54,
+          "frac_texto_igual": 0.72,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.0,
+            "mudou, mesma história": 0.46,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.54,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        }
+      },
+      "entram_top3_path_5pct": {},
+      "folga_3o_4o_path": 0.10179194847257544
+    },
+    "intermediario": {
+      "path": {
+        "0.01": {
+          "n": 50,
+          "frac_identica": 0.08,
+          "arvores_trocadas_mediana": 2.0,
+          "abs_ds_mediana": 0.015722989004179233,
+          "spearman_abs_mediana": 0.9982456140350877,
+          "spearman_abs_p10": 0.9842105263157893,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.9982456140350877,
+          "jaccard_top3_media": 1.0,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.015867447506342724,
+          "frac_top3_mudou": 0.0,
+          "frac_texto_igual": 1.0,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.08,
+            "mudou, mesma história": 0.92,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.0,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        },
+        "0.05": {
+          "n": 50,
+          "frac_identica": 0.02,
+          "arvores_trocadas_mediana": 7.0,
+          "abs_ds_mediana": 0.01748297105588703,
+          "spearman_abs_mediana": 0.9789473684210527,
+          "spearman_abs_p10": 0.9684210526315788,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.9789473684210527,
+          "jaccard_top3_media": 1.0,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.04658431985831957,
+          "frac_top3_mudou": 0.0,
+          "frac_texto_igual": 1.0,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.02,
+            "mudou, mesma história": 0.98,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.0,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        },
+        "0.1": {
+          "n": 50,
+          "frac_identica": 0.0,
+          "arvores_trocadas_mediana": 13.5,
+          "abs_ds_mediana": 0.04338908883381709,
+          "spearman_abs_mediana": 0.9657894736842105,
+          "spearman_abs_p10": 0.9235087719298245,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.9657894736842105,
+          "jaccard_top3_media": 1.0,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.09567018035096513,
+          "frac_top3_mudou": 0.0,
+          "frac_texto_igual": 1.0,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.0,
+            "mudou, mesma história": 1.0,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.0,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        }
+      },
+      "interv": {
+        "0.01": {
+          "n": 50,
+          "frac_identica": 0.08,
+          "arvores_trocadas_mediana": 2.0,
+          "abs_ds_mediana": 0.015722989004179233,
+          "spearman_abs_mediana": 0.9982456140350877,
+          "spearman_abs_p10": 0.9947368421052631,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.9982456140350877,
+          "jaccard_top3_media": 1.0,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.015431385584710475,
+          "frac_top3_mudou": 0.0,
+          "frac_texto_igual": 1.0,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.08,
+            "mudou, mesma história": 0.92,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.0,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        },
+        "0.05": {
+          "n": 50,
+          "frac_identica": 0.02,
+          "arvores_trocadas_mediana": 7.0,
+          "abs_ds_mediana": 0.01748297105588703,
+          "spearman_abs_mediana": 0.9894736842105263,
+          "spearman_abs_p10": 0.9787719298245614,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.9894736842105263,
+          "jaccard_top3_media": 0.99,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.04734431745522115,
+          "frac_top3_mudou": 0.02,
+          "frac_texto_igual": 1.0,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.02,
+            "mudou, mesma história": 0.96,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.02,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        },
+        "0.1": {
+          "n": 50,
+          "frac_identica": 0.0,
+          "arvores_trocadas_mediana": 13.5,
+          "abs_ds_mediana": 0.04338908883381709,
+          "spearman_abs_mediana": 0.9789473684210527,
+          "spearman_abs_p10": 0.9559649122807017,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.9789473684210527,
+          "jaccard_top3_media": 0.75,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.08777817979732054,
+          "frac_top3_mudou": 0.5,
+          "frac_texto_igual": 1.0,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.0,
+            "mudou, mesma história": 0.5,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.5,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        }
+      },
+      "entram_top3_path_5pct": {},
+      "folga_3o_4o_path": 0.1058307508511005
+    },
+    "alto": {
+      "path": {
+        "0.01": {
+          "n": 50,
+          "frac_identica": 0.28,
+          "arvores_trocadas_mediana": 1.0,
+          "abs_ds_mediana": 0.017632336597135922,
+          "spearman_abs_mediana": 0.9982456140350877,
+          "spearman_abs_p10": 0.9612280701754385,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.9947368421052631,
+          "jaccard_top3_media": 1.0,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.0105657552266979,
+          "frac_top3_mudou": 0.0,
+          "frac_texto_igual": 0.94,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.28,
+            "mudou, mesma história": 0.72,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.0,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        },
+        "0.05": {
+          "n": 50,
+          "frac_identica": 0.0,
+          "arvores_trocadas_mediana": 7.0,
+          "abs_ds_mediana": 0.032267590777148525,
+          "spearman_abs_mediana": 0.9885964912280701,
+          "spearman_abs_p10": 0.9421052631578948,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.9885964912280701,
+          "jaccard_top3_media": 1.0,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.048440274325429404,
+          "frac_top3_mudou": 0.0,
+          "frac_texto_igual": 0.4,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.0,
+            "mudou, mesma história": 1.0,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.0,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        },
+        "0.1": {
+          "n": 50,
+          "frac_identica": 0.0,
+          "arvores_trocadas_mediana": 14.0,
+          "abs_ds_mediana": 0.04603291932786527,
+          "spearman_abs_mediana": 0.956140350877193,
+          "spearman_abs_p10": 0.9029824561403509,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.956140350877193,
+          "jaccard_top3_media": 1.0,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.10366855855322574,
+          "frac_top3_mudou": 0.0,
+          "frac_texto_igual": 0.14,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.0,
+            "mudou, mesma história": 1.0,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.0,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        }
+      },
+      "interv": {
+        "0.01": {
+          "n": 50,
+          "frac_identica": 0.28,
+          "arvores_trocadas_mediana": 1.0,
+          "abs_ds_mediana": 0.017632336597135922,
+          "spearman_abs_mediana": 0.9982456140350877,
+          "spearman_abs_p10": 0.9701754385964911,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.9947368421052631,
+          "jaccard_top3_media": 1.0,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.010001930648250673,
+          "frac_top3_mudou": 0.0,
+          "frac_texto_igual": 1.0,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.28,
+            "mudou, mesma história": 0.72,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.0,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        },
+        "0.05": {
+          "n": 50,
+          "frac_identica": 0.0,
+          "arvores_trocadas_mediana": 7.0,
+          "abs_ds_mediana": 0.032267590777148525,
+          "spearman_abs_mediana": 0.9842105263157893,
+          "spearman_abs_p10": 0.9529824561403508,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.9842105263157893,
+          "jaccard_top3_media": 1.0,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.044167057354393066,
+          "frac_top3_mudou": 0.0,
+          "frac_texto_igual": 0.64,
+          "frac_problematico": 0.0,
+          "classes": {
+            "idêntica": 0.0,
+            "mudou, mesma história": 1.0,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.0,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.0
+          }
+        },
+        "0.1": {
+          "n": 50,
+          "frac_identica": 0.0,
+          "arvores_trocadas_mediana": 14.0,
+          "abs_ds_mediana": 0.04603291932786527,
+          "spearman_abs_mediana": 0.9640350877192982,
+          "spearman_abs_p10": 0.9082456140350876,
+          "spearman_abs_mediana_entre_as_que_mudaram": 0.9640350877192982,
+          "jaccard_top3_media": 0.94,
+          "sinal_top5_media": 1.0,
+          "dif_rel_l1_mediana": 0.09492569998593944,
+          "frac_top3_mudou": 0.12,
+          "frac_texto_igual": 0.32,
+          "frac_problematico": 0.06,
+          "classes": {
+            "idêntica": 0.0,
+            "mudou, mesma história": 0.88,
+            "esperado: previsão mudou": 0.0,
+            "esperado: quase empate": 0.06,
+            "zona cinza": 0.0,
+            "problemático: sinal invertido": 0.0,
+            "problemático: top-3 sem empate": 0.06
+          }
+        }
+      },
+      "entram_top3_path_5pct": {},
+      "folga_3o_4o_path": 0.05908862466411474
+    }
+  },
+  "tempos": {
+    "preparo_referencia_s": 0.04248631298833061,
+    "validacao_s": 18.237452690009377,
+    "repeticao_s": 0.8122988260001875,
+    "perturbacao_teste_s": 1003.7157715140056,
+    "explicacao_por_perturbacao_path_ms": 2.1689384401543066,
+    "explicacao_por_perturbacao_interv_ms": 27.616858779801987
+  }
+}

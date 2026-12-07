@@ -1,0 +1,131 @@
+== Validação: escolha de M ==
+   M  dp_mediano  dp_p90  tempo_por_caso_20_subconj_s
+ 200       0.082   0.095                        0.010
+1000       0.037   0.046                        0.030
+4000       0.010   0.012                        0.095
+M escolhido: 4000 | conferência 100 vs 400 subconjuntos: {'dif_abs_mediana': 0.0017025448376689067, 'dif_abs_max': 0.012746886666002433, 'manter_100': True} | usado: 100
+
+== Validação: escolha de k (condicional) ==
+  k  erro_quadratico_medio  frac_linhas_impossiveis
+ 10                  0.462                    0.184
+ 30                  0.436                    0.206
+100                  0.428                    0.237
+300                  0.431                    0.270
+k escolhido: 100 | contexto: {'n_casos': 20, 'erro_quadratico_medio_marginal': 0.702261766437948, 'erro_quadratico_medio_condicional_k_escolhido': 0.5953801732308922}
+
+== Três casos ==
+                                      0              1         2
+grupo                             baixo  intermediario      alto
+solicitacao_id                 S0007173       S0016371  S0005455
+prob                              0.064          0.180     0.535
+corr_path                         0.980          0.973     0.982
+corr_interv                       0.985          0.991     0.987
+corr_embaralhada                  0.208          0.063     0.695
+corr_path_filt                    0.922          0.952     0.946
+corr_interv_filt                  0.905          0.910     0.944
+n_grupos_filtrado                    65            100       100
+frac_linhas_impossiveis_marg      0.712          0.440     0.451
+corr_path_cond                    0.910          0.773     0.933
+corr_interv_cond                  0.885          0.677     0.926
+corr_embaralhada_cond             0.296         -0.110     0.680
+frac_linhas_impossiveis_cond      0.515          0.222     0.286
+ep_mediano_marg                   0.012          0.012     0.013
+ep_mediano_cond                   0.064          0.056     0.073
+teto_corr_marg                    1.000          0.999     1.000
+teto_corr_cond                    0.993          0.978     0.989
+top5ind_frac_aleat_maior_path     0.000          0.000     0.000
+top5ind_razao_otimo_path          0.977          1.000     0.925
+top5ind_sobreposicao_path             4              5         4
+incl_path                         1.074          1.066     0.988
+incl_interv                       0.963          0.987     0.969
+erro_path                         0.176          0.209     0.134
+erro_interv                       0.185          0.128     0.126
+erro_embaralhada                  0.791          1.213     0.350
+top5_prev_path                   -0.730         -0.336     1.308
+top5_real_path                   -0.888         -0.397     1.542
+top5_frac_aleat_maior_path        0.400          0.280     0.000
+top5_aleat_media_abs_real         0.850          0.272     0.567
+
+== 200 casos do teste ==
+                       mediana    p10   p90  minimo  n_casos
+corr_path                0.987  0.969 0.996   0.953  200.000
+incl_path                1.022  0.968 1.107   0.913  200.000
+erro_path                0.140  0.062 0.256   0.030  200.000
+corr_path_filt           0.933  0.826 0.979   0.596  200.000
+incl_path_filt           0.954  0.817 1.038   0.566  200.000
+erro_path_filt           0.272  0.125 0.501   0.074  200.000
+corr_path_cond           0.902  0.812 0.953   0.650  200.000
+incl_path_cond           0.954  0.811 1.087   0.658  200.000
+erro_path_cond           0.386  0.223 0.605   0.099  200.000
+corr_interv              0.992  0.984 0.997   0.963  200.000
+incl_interv              1.001  0.976 1.021   0.942  200.000
+erro_interv              0.111  0.047 0.198   0.030  200.000
+corr_interv_filt         0.926  0.797 0.974   0.587  200.000
+incl_interv_filt         0.926  0.700 1.026   0.443  200.000
+erro_interv_filt         0.298  0.144 0.567   0.062  200.000
+corr_interv_cond         0.877  0.763 0.946   0.582  200.000
+incl_interv_cond         0.900  0.680 1.100   0.512  200.000
+erro_interv_cond         0.425  0.237 0.696   0.116  200.000
+corr_embaralhada         0.248 -0.002 0.601  -0.120  200.000
+incl_embaralhada         0.264 -0.000 0.624  -0.114  200.000
+erro_embaralhada         0.828  0.462 1.298   0.333  200.000
+corr_embaralhada_filt    0.293 -0.008 0.627  -0.121  200.000
+incl_embaralhada_filt    0.302 -0.005 0.640  -0.115  200.000
+erro_embaralhada_filt    0.868  0.501 1.357   0.337  200.000
+corr_embaralhada_cond    0.262 -0.015 0.563  -0.117  200.000
+incl_embaralhada_cond    0.267 -0.013 0.592  -0.136  200.000
+erro_embaralhada_cond    0.944  0.603 1.347   0.387  200.000
+corr_path_filtdic        0.984  0.936 0.995   0.834  200.000
+corr_interv_filtdic      0.978  0.887 0.995   0.757  200.000
+  path_supera_embaralhada_frac: 1.000
+  interv_supera_path_frac: 0.995
+  top5_path_real_sobre_aleat_mediana: 2.136
+  top5_path_frac_aleat_maior_mediana: 0.100
+  top5ind_frac_aleat_maior_path_mediana: 0.000
+  top5ind_frac_aleat_maior_path_media: 0.000
+  top5ind_frac_casos_nenhum_aleat_ganha_path: 0.980
+  top5ind_razao_otimo_path_mediana: 0.992
+  top5ind_sobreposicao_path_media: 4.375
+  top5ind_frac_aleat_maior_interv_mediana: 0.000
+  top5ind_frac_aleat_maior_interv_media: 0.001
+  top5ind_frac_casos_nenhum_aleat_ganha_interv: 0.975
+  top5ind_razao_otimo_interv_mediana: 1.000
+  top5ind_sobreposicao_interv_media: 4.495
+  top5_original_frac_casos_nenhum_aleat_ganha_path: 0.270
+  ep_mediano_marg_mediana: 0.012
+  ep_mediano_cond_mediana: 0.061
+  teto_corr_marg_mediana: 1.000
+  teto_corr_cond_mediana: 0.987
+  frac_linhas_impossiveis_marg_dicionario_media: 0.244
+  filtdic_interv_supera_path_frac: 0.205
+  cond_path_supera_embaralhada_frac: 1.000
+  cond_interv_supera_path_frac: 0.035
+  filt_interv_supera_path_frac: 0.155
+  filt_n_casos_com_grupos_suficientes: 200.000
+  filt_n_grupos_mediano: 100.000
+
+== Desenho cruzado: correlação mediana (200 casos) ==
+             marginal  marginal_filtrada  condicional
+path            0.987              0.933        0.902
+interv          0.992              0.926        0.877
+embaralhada     0.248              0.293        0.262
+
+== Fração de linhas impossíveis (regras do dicionário/gerador) ==
+                                     marginal  condicional
+relacionamento_maior_que_atividade      0.055        0.025
+despesas_fora_10a85pct_receita          0.151        0.044
+divida_fora_0_01a9x_receita             0.026        0.004
+solicitado_fora_0_1a4x_receita          0.074        0.013
+comprometimento_incompativel_divida     0.336        0.202
+qualquer                                0.454        0.250
+qualquer_dicionario                     0.244        0.078
+  |efeito real filtrado - marginal|: {'mediana': 0.055703588111464475, 'p90': 0.3804729734328458}
+
+== Erro absoluto mediano por tamanho do grupo removido ==
+faixa  n_pontos  media_abs_efeito_real  media_abs_efeito_real_cond  frac_impossiveis_marg  frac_impossiveis_cond  erro_abs_mediano_path  erro_abs_mediano_path_cond  erro_abs_mediano_interv  erro_abs_mediano_interv_cond  erro_abs_mediano_embaralhada
+  1-3      3191                  0.232                       0.177                  0.280                  0.189                  0.034                       0.058                    0.032                         0.067                         0.215
+  4-9      6306                  0.457                       0.377                  0.582                  0.383                  0.063                       0.131                    0.053                         0.152                         0.376
+10-15      6333                  0.656                       0.599                  0.577                  0.292                  0.056                       0.192                    0.047                         0.210                         0.381
+16-19      4170                  0.796                       0.777                  0.208                  0.032                  0.017                       0.092                    0.014                         0.095                         0.113
+
+== Tempos == {'validacao_M_s': 68.75, 'preparo_vizinhos_s': 0.06, 'validacao_k_s': 56.52, 'shap_teste_s': 3.87, 'avaliacao_teste_s': 149.04, 'avaliacao_por_caso_s': 0.73}

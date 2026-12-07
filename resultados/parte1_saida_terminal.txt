@@ -1,0 +1,50 @@
+Running as unit: run-r53358003f0b44a33833f0a38c635344a.scope; invocation ID: b554d940b6434376b5b03730ae0103be
+== Verificações ==
+  path_erro_max_aditividade              3.10862e-15
+  path_base                              -1.36958
+  path_base_probabilidade                0.202688
+  media_logodds_treino                   -1.36285
+  path_base_menos_media_treino           -0.00672487
+  interv_R500_erro_max_aditividade       3.55271e-15
+  interv_R500_base                       -1.31448
+  media_logodds_referencia_R500          -1.31448
+  interv_R500_base_menos_media_ref       -6.66134e-16
+  rotulo_altera_shap_dif_max             0
+  prevalencia_treino                     0.244683
+
+== Escolha de R (validação, 100 casos) ==
+   R  spearman_vs_completo_mediana  jaccard_top3_vs_completo_media  frac_casos_top3_diferente_media frac_casos_top3_diferente_min_max  spearman_entre_sementes_mediana  tempo_mediano_s  tempo_por_caso_ms
+ 100                        0.9728                          0.8790                           0.2400                      [0.16, 0.35]                           0.9579           0.4311             4.3113
+ 500                        0.9895                          0.9467                           0.1067                      [0.08, 0.15]                           0.9860           0.4751             4.7509
+2000                        0.9965                          0.9783                           0.0433                      [0.04, 0.05]                           0.9947           0.6353             6.3531
+  treino completo (12600 linhas): 2.051 s
+  path-dependent:                       0.1351 s
+
+R pela regra original: 100 | referência adotada: treino_completo
+
+== Prévia path x interventional (treino completo), validação ==
+      spearman_abs  spearman_sinal  jaccard_top3  sinal_top5  dif_rel_l1
+mean         0.966           0.983         0.845       1.000       0.130
+50%          0.972           0.989         1.000       1.000       0.133
+min          0.872           0.905         0.500       1.000       0.045
+                          media_abs_phi_path  media_abs_phi_interv  media_abs_diferenca
+valor_solicitado                      0.2097                0.2757               0.0743
+receita_mensal                        0.1256                0.1786               0.0554
+saldo_medio                           0.1933                0.2253               0.0406
+divida_atual                          0.2119                0.2344               0.0281
+atrasos_12m                           0.3353                0.3161               0.0199
+comprometimento_receita               0.4299                0.4281               0.0157
+despesas_fixas_mensais                0.0585                0.0653               0.0120
+variacao_receita_3m                   0.2434                0.2352               0.0108
+margem_liquida                        0.1764                0.1699               0.0100
+tempo_atividade_meses                 0.0231                0.0211               0.0056
+relacionamento_meses                  0.0600                0.0627               0.0050
+canal_origem                          0.0118                0.0111               0.0047
+ticket_medio                          0.0314                0.0307               0.0047
+consultas_credito_6m                  0.0103                0.0091               0.0046
+setor                                 0.0271                0.0281               0.0036
+percentual_vendas_cartao              0.0230                0.0214               0.0033
+volatilidade_receita_6m               0.1072                0.1059               0.0024
+taxa_chargeback_90d                   0.0277                0.0261               0.0024
+prazo_meses                           0.0129                0.0128               0.0017
+Salvo em resultados/parte1_metodo.json

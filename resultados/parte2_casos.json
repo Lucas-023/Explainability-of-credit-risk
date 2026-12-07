@@ -1,0 +1,320 @@
+{
+  "escolhas_declaradas": {
+    "percentis": {
+      "baixo": 10,
+      "intermediario": 50,
+      "alto": 90
+    },
+    "k_fatores": 5,
+    "desempate": "menor solicitacao_id",
+    "ordem_cascata": "|phi| path-dependent decrescente",
+    "n_grupos_calibracao": 10,
+    "referencia_interventional": "treino completo"
+  },
+  "distribuicao_risco_teste": {
+    "n": 2700,
+    "media": 0.24309630249781203,
+    "percentis": {
+      "5": 0.05267543500953399,
+      "10": 0.06448536242258476,
+      "25": 0.10045189300381671,
+      "50": 0.1797713988381845,
+      "75": 0.3295595665059871,
+      "90": 0.5347903198890178,
+      "95": 0.6565939455043943
+    }
+  },
+  "casos": {
+    "baixo": {
+      "solicitacao_id": "S0007173",
+      "percentil_alvo": 10,
+      "prob_no_percentil": 0.06448536242258476,
+      "prob_prevista": 0.06449210428599472,
+      "log_odds": -2.674546783641137,
+      "percentil_do_risco_no_teste": 0.1,
+      "base_path": -1.369575868675985,
+      "base_interv": -1.3628510033744452,
+      "erro_aditividade_path": 4.440892098500626e-16,
+      "multiplicador_chance_total": 0.27118042222293026,
+      "top3_path": [
+        "valor_solicitado",
+        "receita_mensal",
+        "comprometimento_receita"
+      ],
+      "top3_interv": [
+        "valor_solicitado",
+        "receita_mensal",
+        "comprometimento_receita"
+      ],
+      "comparacao_path_vs_interv": {
+        "spearman_abs": 0.9824561403508772,
+        "spearman_sinal": 0.9947368421052631,
+        "jaccard_top3": 1.0,
+        "sinal_top5": 1.0,
+        "dif_rel_l1": 0.14219297594825228
+      },
+      "grupo_calibracao": 1,
+      "taxa_observada_no_grupo": 0.06296296296296296,
+      "prob_media_no_grupo": 0.07623071338539855,
+      "janela_centrada": {
+        "n": 270,
+        "prob_min": 0.0528496857739022,
+        "prob_max": 0.07606936124944821,
+        "prob_media": 0.06465951762985153,
+        "taxa_observada": 0.040740740740740744,
+        "erro_padrao": 0.01203096818625391
+      },
+      "rotulo_observado": 0,
+      "valores_features": {
+        "receita_mensal": 154183.84,
+        "variacao_receita_3m": 0.17962,
+        "volatilidade_receita_6m": 0.15016,
+        "tempo_atividade_meses": 27,
+        "margem_liquida": 0.22922,
+        "saldo_medio": 83737.09,
+        "despesas_fixas_mensais": 44910.7,
+        "divida_atual": 32644.23,
+        "comprometimento_receita": 0.01011,
+        "percentual_vendas_cartao": 0.56595,
+        "taxa_chargeback_90d": 0.01753,
+        "atrasos_12m": 0,
+        "consultas_credito_6m": 0,
+        "valor_solicitado": 147401.92,
+        "prazo_meses": 18,
+        "ticket_medio": 92.08,
+        "relacionamento_meses": 11,
+        "setor": "varejo",
+        "canal_origem": "aplicativo"
+      }
+    },
+    "intermediario": {
+      "solicitacao_id": "S0016371",
+      "percentil_alvo": 50,
+      "prob_no_percentil": 0.1797713988381845,
+      "prob_prevista": 0.1796965033686403,
+      "log_odds": -1.5184050541845493,
+      "percentil_do_risco_no_teste": 0.49962962962962965,
+      "base_path": -1.369575868675985,
+      "base_interv": -1.3628510033744452,
+      "erro_aditividade_path": 1.3322676295501878e-15,
+      "multiplicador_chance_total": 0.8617162959591275,
+      "top3_path": [
+        "variacao_receita_3m",
+        "comprometimento_receita",
+        "atrasos_12m"
+      ],
+      "top3_interv": [
+        "variacao_receita_3m",
+        "comprometimento_receita",
+        "valor_solicitado"
+      ],
+      "comparacao_path_vs_interv": {
+        "spearman_abs": 0.9912280701754386,
+        "spearman_sinal": 0.9982456140350877,
+        "jaccard_top3": 0.5,
+        "sinal_top5": 1.0,
+        "dif_rel_l1": 0.17845632623184476
+      },
+      "grupo_calibracao": 4,
+      "taxa_observada_no_grupo": 0.15185185185185185,
+      "prob_media_no_grupo": 0.16077842795498878,
+      "janela_centrada": {
+        "n": 270,
+        "prob_min": 0.1601460049913363,
+        "prob_max": 0.19921662323608652,
+        "prob_media": 0.180173415414967,
+        "taxa_observada": 0.1814814814814815,
+        "erro_padrao": 0.023455707144157366
+      },
+      "rotulo_observado": 0,
+      "valores_features": {
+        "receita_mensal": 8561.0,
+        "variacao_receita_3m": -0.14994,
+        "volatilidade_receita_6m": 0.21751,
+        "tempo_atividade_meses": 20,
+        "margem_liquida": 0.2162,
+        "saldo_medio": 4687.82,
+        "despesas_fixas_mensais": 2643.72,
+        "divida_atual": 9809.54,
+        "comprometimento_receita": 0.05086,
+        "percentual_vendas_cartao": 0.9647,
+        "taxa_chargeback_90d": 0.0196,
+        "atrasos_12m": 0,
+        "consultas_credito_6m": 4,
+        "valor_solicitado": 6732.47,
+        "prazo_meses": 18,
+        "ticket_medio": 129.83,
+        "relacionamento_meses": 5,
+        "setor": "varejo",
+        "canal_origem": "indicacao"
+      }
+    },
+    "alto": {
+      "solicitacao_id": "S0005455",
+      "percentil_alvo": 90,
+      "prob_no_percentil": 0.5347903198890178,
+      "prob_prevista": 0.5346981580366794,
+      "log_odds": 0.13901607959472706,
+      "percentil_do_risco_no_teste": 0.8996296296296297,
+      "base_path": -1.369575868675985,
+      "base_interv": -1.3628510033744452,
+      "erro_aditividade_path": 4.440892098500626e-16,
+      "multiplicador_chance_total": 4.520361408456017,
+      "top3_path": [
+        "atrasos_12m",
+        "variacao_receita_3m",
+        "margem_liquida"
+      ],
+      "top3_interv": [
+        "atrasos_12m",
+        "variacao_receita_3m",
+        "margem_liquida"
+      ],
+      "comparacao_path_vs_interv": {
+        "spearman_abs": 0.9684210526315788,
+        "spearman_sinal": 0.9842105263157893,
+        "jaccard_top3": 1.0,
+        "sinal_top5": 1.0,
+        "dif_rel_l1": 0.09794024037610828
+      },
+      "grupo_calibracao": 8,
+      "taxa_observada_no_grupo": 0.4444444444444444,
+      "prob_media_no_grupo": 0.4475732364484576,
+      "janela_centrada": {
+        "n": 270,
+        "prob_min": 0.4260959864283028,
+        "prob_max": 0.6427912805980517,
+        "prob_media": 0.5242274386028767,
+        "taxa_observada": 0.5074074074074074,
+        "erro_padrao": 0.03042569152660667
+      },
+      "rotulo_observado": 0,
+      "valores_features": {
+        "receita_mensal": 9145.94,
+        "variacao_receita_3m": -0.14452,
+        "volatilidade_receita_6m": 0.28169,
+        "tempo_atividade_meses": 66,
+        "margem_liquida": 0.11594,
+        "saldo_medio": 6280.57,
+        "despesas_fixas_mensais": 1763.86,
+        "divida_atual": 16425.08,
+        "comprometimento_receita": 0.08128,
+        "percentual_vendas_cartao": 0.70968,
+        "taxa_chargeback_90d": 0.05656,
+        "atrasos_12m": 1,
+        "consultas_credito_6m": 1,
+        "valor_solicitado": 14261.01,
+        "prazo_meses": 24,
+        "ticket_medio": 76.28,
+        "relacionamento_meses": 54,
+        "setor": "comercio_online",
+        "canal_origem": "parceiro"
+      }
+    }
+  },
+  "calibracao": {
+    "ece": 0.025453479744397618,
+    "tabela": [
+      {
+        "grupo": 0,
+        "n": 270,
+        "prob_min": 0.014397052861435984,
+        "prob_max": 0.06442468565189513,
+        "prob_media": 0.049386209392720364,
+        "taxa_observada": 0.03333333333333333,
+        "erro_padrao": 0.010924356447224167,
+        "diferenca": -0.01605287605938703
+      },
+      {
+        "grupo": 1,
+        "n": 270,
+        "prob_min": 0.06449210428599472,
+        "prob_max": 0.08770645268739842,
+        "prob_media": 0.07623071338539855,
+        "taxa_observada": 0.06296296296296296,
+        "erro_padrao": 0.014782200038971734,
+        "diferenca": -0.013267750422435595
+      },
+      {
+        "grupo": 2,
+        "n": 270,
+        "prob_min": 0.08790947187248625,
+        "prob_max": 0.11563059803072566,
+        "prob_media": 0.10133825264314604,
+        "taxa_observada": 0.06296296296296296,
+        "erro_padrao": 0.014782200038971734,
+        "diferenca": -0.03837528968018308
+      },
+      {
+        "grupo": 3,
+        "n": 270,
+        "prob_min": 0.115760530805473,
+        "prob_max": 0.14217979923943538,
+        "prob_media": 0.12832412871663862,
+        "taxa_observada": 0.11851851851851852,
+        "erro_padrao": 0.01967060970704811,
+        "diferenca": -0.009805610198120096
+      },
+      {
+        "grupo": 4,
+        "n": 270,
+        "prob_min": 0.1422111374682922,
+        "prob_max": 0.1796965033686403,
+        "prob_media": 0.16077842795498878,
+        "taxa_observada": 0.15185185185185185,
+        "erro_padrao": 0.021840572755769384,
+        "diferenca": -0.008926576103136935
+      },
+      {
+        "grupo": 5,
+        "n": 270,
+        "prob_min": 0.17984629430772872,
+        "prob_max": 0.224776067453273,
+        "prob_media": 0.20055182557435838,
+        "taxa_observada": 0.27037037037037037,
+        "erro_padrao": 0.027030177456300725,
+        "diferenca": 0.06981854479601199
+      },
+      {
+        "grupo": 6,
+        "n": 270,
+        "prob_min": 0.22482086625598843,
+        "prob_max": 0.2879447898830527,
+        "prob_media": 0.25504386859562433,
+        "taxa_observada": 0.22592592592592592,
+        "erro_padrao": 0.02545027118537312,
+        "diferenca": -0.029117942669698416
+      },
+      {
+        "grupo": 7,
+        "n": 270,
+        "prob_min": 0.28865576480155014,
+        "prob_max": 0.37527995874936027,
+        "prob_media": 0.3297598084914812,
+        "taxa_observada": 0.3814814814814815,
+        "erro_padrao": 0.029561822274319083,
+        "diferenca": 0.0517216729900003
+      },
+      {
+        "grupo": 8,
+        "n": 270,
+        "prob_min": 0.3756069817774087,
+        "prob_max": 0.5346981580366794,
+        "prob_media": 0.4475732364484576,
+        "taxa_observada": 0.4444444444444444,
+        "erro_padrao": 0.0302406141084343,
+        "diferenca": -0.00312879200401317
+      },
+      {
+        "grupo": 9,
+        "n": 270,
+        "prob_min": 0.5356197765600642,
+        "prob_max": 0.9515506999226437,
+        "prob_media": 0.6819765537753067,
+        "taxa_observada": 0.6962962962962963,
+        "erro_padrao": 0.027985959711331748,
+        "diferenca": 0.014319742520989553
+      }
+    ]
+  }
+}

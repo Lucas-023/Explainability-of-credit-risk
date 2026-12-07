@@ -1,0 +1,75 @@
+Running as unit: run-r43d0fe13c1cf422e9e56412ad9b51c18.scope; invocation ID: 117b6e18bb24430ab0dc12caaaf6d459
+Ambiente: {"python": "3.12.10", "catboost": "1.2.8", "numpy": "2.2.6", "pandas": "2.2.3", "plataforma": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39", "cpu": "AMD Ryzen 7 5700U with Radeon Graphics", "nucleos_logicos": 16, "memoria_gb": {"MemTotal": 5.63, "MemAvailable": 1.62, "SwapTotal": 4.0, "SwapFree": 0.47}, "governor_cpu": "powersave", "perfil_energia": null, "na_tomada": true, "carga_media_1_5_15min": [1.94, 0.76, 0.5]}
+
+Bloco A — preparação em processos novos
+  processo 1: total 1.26 s
+  processo 2: total 1.44 s
+  processo 3: total 1.28 s
+  import_numpy                           mediana      97.3 ms  (min 95.9, max 133.8)
+  import_pandas                          mediana     245.7 ms  (min 223.6, max 302.7)
+  import_catboost                        mediana     164.8 ms  (min 164.1, max 200.5)
+  import_explicadores_e_predizer         mediana     288.8 ms  (min 281.3, max 306.0)
+  carregar_modelo                        mediana       1.7 ms  (min 1.6, max 10.8)
+  ler_csvs                               mediana      39.0 ms  (min 37.8, max 50.8)
+  montar_referencia_completa             mediana      18.6 ms  (min 18.0, max 20.0)
+  montar_referencias_R100_500_2000       mediana      18.8 ms  (min 18.6, max 19.9)
+  montar_pool_1_empresa                  mediana       4.5 ms  (min 4.5, max 5.4)
+  primeira_explicacao_path               mediana      53.5 ms  (min 52.8, max 55.0)
+  segunda_explicacao_path                mediana       4.1 ms  (min 4.1, max 6.0)
+  primeira_explicacao_interv_completo    mediana      83.0 ms  (min 82.9, max 86.6)
+  segunda_explicacao_interv_completo     mediana      80.6 ms  (min 79.8, max 85.6)
+  processo_total_s                       mediana    1276.5 ms  (min 1264.1, max 1442.2)
+
+Bloco B — explicação por tamanho de lote (mediana de 3, após 1 aquecimento)
+  prever             n=1            0.1 ms por chamada       0.09 ms por empresa
+  prever             n=10           0.1 ms por chamada       0.01 ms por empresa
+  prever             n=100          0.2 ms por chamada       0.00 ms por empresa
+  prever             n=1000         0.4 ms por chamada       0.00 ms por empresa
+  path               n=1            4.0 ms por chamada       4.05 ms por empresa
+  path               n=10          21.2 ms por chamada       2.12 ms por empresa
+  path               n=100        135.3 ms por chamada       1.35 ms por empresa
+  path               n=1000       163.2 ms por chamada       0.16 ms por empresa
+  interv_R100        n=1           13.5 ms por chamada      13.51 ms por empresa
+  interv_R100        n=10          64.2 ms por chamada       6.42 ms por empresa
+  interv_R100        n=100        424.9 ms por chamada       4.25 ms por empresa
+  interv_R100        n=1000       637.7 ms por chamada       0.64 ms por empresa
+  interv_R500        n=1           15.1 ms por chamada      15.09 ms por empresa
+  interv_R500        n=10          66.8 ms por chamada       6.68 ms por empresa
+  interv_R500        n=100        475.6 ms por chamada       4.76 ms por empresa
+  interv_R500        n=1000      1028.8 ms por chamada       1.03 ms por empresa
+  interv_R2000       n=1           23.9 ms por chamada      23.95 ms por empresa
+  interv_R2000       n=10          89.3 ms por chamada       8.93 ms por empresa
+  interv_R2000       n=100        627.4 ms por chamada       6.27 ms por empresa
+  interv_R2000       n=1000      2475.7 ms por chamada       2.48 ms por empresa
+  interv_completo    n=1           93.0 ms por chamada      92.97 ms por empresa
+  interv_completo    n=10         294.3 ms por chamada      29.43 ms por empresa
+  interv_completo    n=100       2072.2 ms por chamada      20.72 ms por empresa
+  interv_completo    n=1000     17085.6 ms por chamada      17.09 ms por empresa
+
+Ajuste tempo(n) = a + b·n
+  interv_R100        a =     140.9 ms   b =    0.519 ms/empresa
+  interv_R2000       a =     152.4 ms   b =    2.346 ms/empresa
+  interv_R500        a =     144.6 ms   b =    0.907 ms/empresa
+  interv_completo    a =     187.8 ms   b =   16.916 ms/empresa
+  path               a =      46.5 ms   b =    0.124 ms/empresa
+  prever             a =       0.1 ms   b =    0.000 ms/empresa
+
+Bloco C — threads
+  path             n=100   threads=1       228.5 ms  (CPU 228.5 ms)
+  path             n=100   threads=2       135.3 ms  (CPU 268.0 ms)
+  path             n=100   threads=8        45.2 ms  (CPU 334.7 ms)
+  path             n=1000  threads=1       270.3 ms  (CPU 270.2 ms)
+  path             n=1000  threads=2       163.2 ms  (CPU 320.7 ms)
+  path             n=1000  threads=8        53.1 ms  (CPU 368.5 ms)
+  interv_completo  n=100   threads=1      3647.6 ms  (CPU 3646.8 ms)
+  interv_completo  n=100   threads=2      2072.2 ms  (CPU 4081.6 ms)
+  interv_completo  n=100   threads=8      6747.8 ms  (CPU 52760.0 ms)
+  interv_completo  n=1000  threads=1     31900.3 ms  (CPU 31891.8 ms)
+  interv_completo  n=1000  threads=2     17085.6 ms  (CPU 33977.6 ms)
+  interv_completo  n=1000  threads=8     65983.0 ms  (CPU 523851.9 ms)
+
+Razão interventional completo / path: {1: 23.0, 10: 13.9, 100: 15.3, 1000: 104.7}
+Razão path / só prever: {1: 45.7, 10: 200.7, 100: 818.7, 1000: 411.5}
+Custo de avaliar: {'avaliar_fidelidade_por_caso_ms (Parte 3)': 734.2, 'avaliar_estabilidade_por_caso_ms (Parte 4, 3 δ x 50 versões, os 2 métodos)': 4944.4}
+
+Tempo total: 543.6 s; pico de memória 361 MB

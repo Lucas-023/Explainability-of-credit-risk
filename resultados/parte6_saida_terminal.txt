@@ -1,0 +1,51 @@
+
+amostra_200 (n = 200)
+  comprometimento_receita    0.450
+  atrasos_12m                0.400
+  variacao_receita_3m        0.246
+  valor_solicitado           0.233
+  divida_atual               0.205
+  saldo_medio                0.191
+  margem_liquida             0.173
+  receita_mensal             0.131
+  volatilidade_receita_6m    0.104
+  despesas_fixas_mensais     0.065   <- fora da fórmula
+  relacionamento_meses       0.055
+  ticket_medio               0.028   <- fora da fórmula
+  setor                      0.027   <- fora da fórmula
+  percentual_vendas_cartao   0.025   <- fora da fórmula
+  tempo_atividade_meses      0.021
+  taxa_chargeback_90d        0.021
+  prazo_meses                0.014   <- fora da fórmula
+  consultas_credito_6m       0.013   <- fora da fórmula
+  canal_origem               0.013   <- fora da fórmula
+  fração do |phi| nas 7 fora da fórmula: 7.7%  (por caso: mediana 7.4%, p90 12.6%, máx 20.7%)
+  casos com alguma fora da fórmula no top-5: 9.5%; no top-3: 0.5%
+  no top-5, por variável: {'despesas_fixas_mensais': '6.0%', 'ticket_medio': '4.0%', 'setor': '0.0%', 'percentual_vendas_cartao': '0.0%', 'prazo_meses': '0.0%', 'canal_origem': '0.0%', 'consultas_credito_6m': '0.0%'}
+
+teste_inteiro (n = 2700)
+  comprometimento_receita    0.423
+  atrasos_12m                0.377
+  variacao_receita_3m        0.248
+  valor_solicitado           0.233
+  divida_atual               0.207
+  saldo_medio                0.197
+  margem_liquida             0.181
+  receita_mensal             0.124
+  volatilidade_receita_6m    0.111
+  despesas_fixas_mensais     0.061   <- fora da fórmula
+  relacionamento_meses       0.060
+  ticket_medio               0.029   <- fora da fórmula
+  setor                      0.027   <- fora da fórmula
+  percentual_vendas_cartao   0.025   <- fora da fórmula
+  tempo_atividade_meses      0.022
+  taxa_chargeback_90d        0.022
+  prazo_meses                0.015   <- fora da fórmula
+  canal_origem               0.012   <- fora da fórmula
+  consultas_credito_6m       0.012   <- fora da fórmula
+  fração do |phi| nas 7 fora da fórmula: 7.6%  (por caso: mediana 7.2%, p90 12.2%, máx 25.8%)
+  casos com alguma fora da fórmula no top-5: 6.8%; no top-3: 0.3%
+  no top-5, por variável: {'despesas_fixas_mensais': '4.4%', 'ticket_medio': '2.2%', 'setor': '0.0%', 'percentual_vendas_cartao': '0.1%', 'prazo_meses': '0.0%', 'canal_origem': '0.0%', 'consultas_credito_6m': '0.1%'}
+
+Três casos: {"baixo": {"id": "S0007173", "frac_abs_phi_fora": 0.0943528565211756, "fora_no_top5": []}, "intermediario": {"id": "S0016371", "frac_abs_phi_fora": 0.07056213652555217, "fora_no_top5": []}, "alto": {"id": "S0005455", "frac_abs_phi_fora": 0.1385034093689982, "fora_no_top5": ["despesas_fixas_mensais"]}}
+Correlações no treino: {'despesas/receita x margem': -0.436, 'despesas x receita (porte)': 0.912, 'consultas x comprometimento': 0.365, 'consultas x atrasos': 0.189}
