@@ -1,25 +1,29 @@
-"""Converte relatorio.md em LaTeX (A4, 10 pt, margens de 1,8 cm) para gerar relatorio.pdf.
+"""Converte o relatório em Markdown para LaTeX (A4, 10 pt, margens de 1,8 cm) para gerar o PDF.
+Converts the Markdown report to LaTeX (A4, 10 pt, 1.8 cm margins) to build the PDF.
 
 Cobre só o Markdown usado no relatório: títulos, parágrafos, negrito, código, listas e tabelas.
+Arquivos terminados em _pt.md usam hifenização em português; os demais, em inglês.
 Requer xelatex (TeX Live ou TinyTeX); não é necessário para rodar a análise.
 
-Uso (na pasta relatorio/):
+Uso / usage (na pasta relatorio/):
     python3 md2tex.py relatorio.md relatorio.tex && xelatex relatorio.tex
+    python3 md2tex.py relatorio_pt.md relatorio_pt.tex && xelatex relatorio_pt.tex
 """
 import re, sys
 src = open(sys.argv[1]).read().splitlines()
+BABEL = r'\usepackage[brazilian]{babel}' if sys.argv[1].endswith('_pt.md') else ''
 def inline(t):
     t = t.replace('\\', '\\textbackslash{}')
     for a, b in [('&', '\\&'), ('%', '\\%'), ('#', '\\#'), ('_', '\\_'), ('$', '\\$'), ('~', '\\~{}'), ('^', '\\^{}')]:
         t = t.replace(a, b)
     t = re.sub(r'\*\*(.+?)\*\*', r'\\textbf{\1}', t)
     t = re.sub(r'`(.+?)`', r'\\texttt{\1}', t)
+    t = t.replace(' ↑', '~↑').replace(' ↓', '~↓')
     t = t.replace('↑', '$\\uparrow$').replace('↓', '$\\downarrow$').replace('≈', '$\\approx$').replace('×', '$\\times$').replace('−', '$-$')
     t = re.sub(r'"(.+?)"', r"``\1''", t)
-    t = t.replace(' ↑', '~↑').replace(' ↓', '~↓')
     return t
 out = [r'''\documentclass[10pt,a4paper]{article}
-\usepackage[margin=1.8cm]{geometry}\usepackage{fontspec}\usepackage[brazilian]{babel}
+\usepackage[margin=1.8cm]{geometry}\usepackage{fontspec}''' + BABEL + r'''
 \usepackage{tabularx,booktabs}\newcolumntype{Y}{>{\raggedright\arraybackslash}X}\setlength{\emergencystretch}{2em}
 \makeatletter\renewcommand\section{\@startsection{section}{1}{0pt}{6pt}{2pt}{\normalsize\bfseries}}\makeatother
 \setlength{\parskip}{3pt}\setlength{\parindent}{0pt}\pagestyle{plain}

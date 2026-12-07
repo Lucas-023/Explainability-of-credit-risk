@@ -1,68 +1,68 @@
-# Explicabilidade de um modelo de risco de crédito (Desafio 1)
+# Explainability of a credit-risk model (Challenge 1)
 
-Modelo CatBoost entregue (189 árvores), dados sintéticos. O `README.md` traz comandos, sementes, ids e parâmetros. Os parâmetros foram fixados na validação antes de usar o teste; o que veio depois de ver o teste está indicado.
+Provided CatBoost model (189 trees), synthetic data. `README.md` lists commands, seeds, ids and parameters. Parameters were fixed on the validation set before using the test set; what was added after seeing the test set is flagged. Portuguese version: `relatorio_pt.md`.
 
-## 1. Método e escala
+## 1. Method and scale
 
-Usamos o TreeSHAP nativo do CatBoost 1.2.8 no modo **path-dependent** (`ShapValues`, `Regular`, 2 threads). Ele reparte a previsão de cada empresa em uma contribuição por variável (phi). Para o efeito de "não conhecer" uma variável, segue as proporções do treino em cada ramo das árvores: a referência é implícita. O cálculo é exato para essa definição e determinístico. A explicação está em **log-odds**: base + soma dos phi = log-odds do modelo (erro máximo 3e-15), e a probabilidade é a sigmoide desse total. A base é −1,37 (≈ 20%). Como controle, rodamos o modo **interventional**, que substitui a variável por valores reais de empresas do treino (referência: o treino inteiro, 12.600). Nenhum domina em fidelidade (seção 3), a estabilidade foi praticamente igual e o interventional custou de 14 a 105 vezes mais; ficamos com o path.
+We use CatBoost 1.2.8's native TreeSHAP in **path-dependent** mode (`ShapValues`, `Regular`, 2 threads). It splits each company's prediction into one contribution per feature (phi). For the effect of "not knowing" a feature, it follows the training proportions at each tree split: the reference is implicit. The computation is exact for this definition and deterministic. The explanation is in **log-odds**: base + sum of phi = model log-odds (max error 3e-15), and the probability is the sigmoid of that total. The base is −1.37 (≈ 20%). As a control, we ran the **interventional** mode, which replaces the feature with real values from training companies (reference: the full training set, 12,600). Neither dominates in fidelity (section 3), stability was practically the same, and the interventional cost 14 to 105 times more; we kept the path-dependent.
 
-## 2. Três casos
+## 2. Three cases
 
-Escolhemos no teste a empresa mais próxima dos percentis 10, 50 e 90 do risco previsto (desempate: menor id). O critério, fixado antes das explicações, não usa o rótulo. Risco = chance de atraso de mais de 30 dias em até 90 dias.
+From the test set we picked the company closest to the 10th, 50th and 90th percentiles of predicted risk (tie-break: smallest id). The criterion was fixed before the explanations and does not use the label. Risk = chance of a delay of more than 30 days within 90 days.
 
-| | Baixo: S0007173 | Intermediário: S0016371 | Alto: S0005455 |
+| | Low: S0007173 | Intermediate: S0016371 | High: S0005455 |
 |---|---|---|---|
-| Risco previsto (log-odds) | 6,4% (−2,67) | 18,0% (−1,52) | 53,5% (+0,14) |
-| 1º fator (phi) | valor pedido R$ 147 mil: +1,02 ↑ | receita −15% em 3 meses: +0,36 ↑ | 1 atraso em 12 meses: +0,41 ↑ |
-| 2º | receita mensal R$ 154 mil: −0,54 ↓ | comprometimento 5%: −0,33 ↓ | receita −14% em 3 meses: +0,34 ↑ |
-| 3º | comprometimento 1%: −0,50 ↓ | nenhum atraso: −0,31 ↓ | margem de lucro 12%: +0,23 ↑ |
-| 4º | saldo médio R$ 84 mil: −0,40 ↓ | valor pedido R$ 6,7 mil: −0,20 ↓ | despesas fixas R$ 1,8 mil: +0,17 ↑ |
-| 5º | receita +18% em 3 meses: −0,30 ↓ | saldo médio R$ 4,7 mil: +0,14 ↑ | receita mensal R$ 9,1 mil: +0,16 ↑ |
-| demais 14 | −0,57 ↓ | +0,19 ↑ | +0,20 ↑ |
+| Predicted risk (log-odds) | 6.4% (−2.67) | 18.0% (−1.52) | 53.5% (+0.14) |
+| 1st factor (phi) | amount requested R$ 147k: +1.02 ↑ | revenue −15% in 3 months: +0.36 ↑ | 1 delay in 12 months: +0.41 ↑ |
+| 2nd | monthly revenue R$ 154k: −0.54 ↓ | debt burden 5%: −0.33 ↓ | revenue −14% in 3 months: +0.34 ↑ |
+| 3rd | debt burden 1%: −0.50 ↓ | no delays: −0.31 ↓ | profit margin 12%: +0.23 ↑ |
+| 4th | average balance R$ 84k: −0.40 ↓ | amount requested R$ 6.7k: −0.20 ↓ | fixed expenses R$ 1.8k: +0.17 ↑ |
+| 5th | revenue +18% in 3 months: −0.30 ↓ | average balance R$ 4.7k: +0.14 ↑ | monthly revenue R$ 9.1k: +0.16 ↑ |
+| other 14 | −0.57 ↓ | +0.19 ↑ | +0.20 ↑ |
 
-Base −1,37 + coluna = log-odds. Comprometimento: parte da receita paga em dívidas. ↑ aumenta, ↓ reduz o risco.
+Base −1.37 + column = log-odds. Debt burden: share of revenue paid in debt. ↑ raises, ↓ lowers the risk.
 
-**Para quem não conhece o método** (uma empresa típica fica em cerca de 20%):
+**For readers who do not know the method** (a typical company sits at about 20%):
 
-- **Baixo, 6,4%, na fronteira dos 10% mais baixos.** Fatura R$ 154 mil por mês, quase nada da receita vai para dívidas, tem bom caixa e a receita cresceu. O pedido de R$ 147 mil aumenta a estimativa, mas é menos de um mês de faturamento, e a receita alta compensa parte desse efeito.
-- **Intermediário, 18%, perto do meio.** A queda de 15% na receita aumentou o risco. Pouca dívida, nenhum atraso no ano e um pedido pequeno o reduziram; um lado compensou o outro.
-- **Alto, 53,5%, na fronteira dos 10% mais altos.** Não há um motivo único. Um atraso no último ano, a receita 14% menor, a margem de lucro baixa e o porte pequeno se somam.
+- **Low, 6.4%, at the edge of the lowest 10%.** It bills R$ 154k a month, almost none of its revenue goes to debt, it has a good cash balance and revenue grew. The R$ 147k request raises the estimate, but it is less than one month of revenue, and the high revenue offsets part of that effect.
+- **Intermediate, 18%, near the middle.** The 15% drop in revenue raised the risk. Little debt, no delays in the year and a small request lowered it; one side offset the other.
+- **High, 53.5%, at the edge of the highest 10%.** There is no single reason. A delay in the last year, revenue down 14%, a low profit margin and small size add up.
 
-Entre as 270 empresas de estimativa mais próxima de cada caso, atrasaram 4, 18 e 51 em cada 100. A calibração no teste é razoável (erro médio de 2,5 pontos em 10 faixas; as 2 faixas fora do intervalo de 95% erram em sentidos opostos). O rótulo de uma empresa não é a probabilidade dela: a empresa de risco alto não atrasou, e um único desfecho não confirma nem desmente 53%. **As explicações dizem como o modelo chegou ao número, não o que causa o atraso.** As despesas baixas pesam contra o caso alto porque o modelo as usa como sinal indireto do porte (correlação 0,91 com a receita no treino), e não porque gastar mais reduziria o risco.
+Among the 270 companies with the closest estimates to each case, 4, 18 and 51 in 100 defaulted. Calibration on the test set is reasonable (mean error of 2.5 points over 10 bins; the 2 bins outside the 95% interval err in opposite directions). A company's label is not its probability: the high-risk company did not default, and a single outcome neither confirms nor refutes 53%. **The explanations say how the model reached the number, not what causes default.** Low expenses weigh against the high case because the model uses them as an indirect signal of size (correlation 0.91 with revenue in training), not because spending more would reduce risk.
 
-## 3. Fidelidade
+## 3. Fidelity
 
-**Critério.** Para cada caso sorteamos 100 grupos de variáveis (tamanho de 1 a 19) e "removemos" cada grupo, substituindo os valores pelos de 4.000 empresas do treino e tirando a média. Comparamos a variação real do log-odds com a soma dos phi do grupo e calculamos a correlação de Pearson entre as duas, por caso. **Mede** se a explicação prevê a reação do modelo à retirada de variáveis; **não mede** utilidade, causalidade nem estabilidade. **Hipótese:** a forma de remover precisa ser razoável. A remoção independente (marginal) ignora correlações: 24% das empresas geradas violam regras do dicionário (45% incluindo uma relação exata do gerador). Por isso, **depois de ver o teste**, repetimos descartando as empresas impossíveis e usando os 100 vizinhos mais parecidos.
+**Criterion.** For each case we draw 100 feature groups (size 1 to 19) and "remove" each group by replacing its values with those of 4,000 training companies and averaging. We compare the actual change in log-odds with the sum of the group's phi and compute the Pearson correlation between them, per case. **It measures** whether the explanation predicts how the model reacts to removing features; **it does not measure** usefulness, causality or stability. **Assumption:** the removal must be reasonable. Independent (marginal) removal ignores correlations: 24% of the generated companies break data-dictionary rules (45% including an exact relation of the generator). So, **after seeing the test set**, we repeated it discarding impossible companies and using the 100 most similar neighbors.
 
-| Mediana em 200 casos do teste | marginal | marginal sem impossíveis | condicional (vizinhos) |
+| Median over 200 test cases | marginal | marginal without impossible | conditional (neighbors) |
 |---|---|---|---|
-| path-dependent: correlação (erro relativo) | 0,987 (0,14) | 0,933 | 0,902 (0,39) |
-| interventional: correlação | 0,992 | 0,926 | 0,877 |
-| controle: phi embaralhados entre variáveis | 0,248 | 0,293 | 0,262 |
+| path-dependent: correlation (relative error) | 0.987 (0.14) | 0.933 | 0.902 (0.39) |
+| interventional: correlation | 0.992 | 0.926 | 0.877 |
+| control: phi shuffled across features | 0.248 | 0.293 | 0.262 |
 
-A explicação supera com folga um controle fraco (que preserva a soma dos phi). A correlação esconde a escala: no condicional, a soma dos phi erra 39% da magnitude do efeito (parte é ruído dos vizinhos). Nos grupos de 1 a 3 variáveis, o tamanho que o leigo lê, o erro mediano é de 0,03 log-odds (remoção marginal). Dentro de cada operador há um vencedor (o interventional em 99,5% dos casos no marginal, que coincide com a sua definição; o path em 96,5% no condicional), mas nenhum vence em todos: **a fidelidade de cada método depende de como se define "remover"**.
+The explanation clearly beats a weak control (which keeps the sum of phi). Correlation hides scale: in the conditional case, the sum of phi misses 39% of the effect size (part of it is neighbor noise). For groups of 1 to 3 features, the size a lay reader sees, the median error is 0.03 log-odds (marginal removal). Within each operator there is a winner (interventional in 99.5% of cases under marginal removal, which matches its definition; path-dependent in 96.5% under conditional), but none wins everywhere: **each method's fidelity depends on how "removing" is defined**.
 
-## 4. Estabilidade
+## 4. Stability
 
-Repetir dá resultados idênticos (também com 1, 2 ou 8 threads), o que só prova que não há sorteio: o modelo é uma função em degraus, e uma mudança mínima pode cruzar um limiar. Para 200 casos geramos 50 versões perturbadas: valores monetários e meses ×(1 ± até 5%); frações ± até 5% do desvio-padrão do treino. Setor, canal, prazo, atrasos e consultas ficaram fixos. Descartamos versões fora dos domínios ou das relações de plausibilidade (8,7%). Medida principal: correlação de Spearman entre os |phi| original e perturbado. **Esperado:** mudanças entre fatores quase empatados (diferença < 0,05 log-odds) ou quando a previsão muda bastante (> 0,20). **Problemático:** inverter o sinal de um fator do top-5 com |phi| > 0,10, ou reordenar o top-3 sem empate nem mudança da previsão.
+Repeating gives identical results (also with 1, 2 or 8 threads), which only proves there is no randomness: the model is a step function, and a tiny change can cross a split threshold. For 200 cases we generated 50 perturbed versions: monetary values and months ×(1 ± up to 5%); fractions ± up to 5% of the training standard deviation. Sector, channel, term, delays and credit inquiries were kept fixed. We discarded versions outside the domains or the plausibility relations (8.7%). Main measure: Spearman correlation between original and perturbed |phi|. **Expected:** changes between nearly tied factors (difference < 0.05 log-odds) or when the prediction changes a lot (> 0.20). **Problematic:** flipping the sign of a top-5 factor with |phi| > 0.10, or reordering the top-3 without a tie or a prediction change.
 
-Na mediana, 5 das 189 árvores trocam de folha e o Spearman é 0,986. Nenhum sinal se inverteu. O top-3 mudou em 10% das perturbações, quase sempre por empate, e 0,1% foram problemáticas. Todas tinham folga de 0,06 a 0,11, logo acima do limiar de empate (0,05): o número depende desse limiar. Com 10% de perturbação: Spearman 0,970, 0,6% problemáticas e 2 de 10.000 versões com sinal invertido. Ponto fraco: os 5 fatores mostrados ao leigo mudam em 14% delas. No caso alto, despesas (+0,167), receita (+0,164) e volatilidade (+0,152) quase empatam do 4º ao 6º lugar, e o top-5 troca em 60% das versões.
+At the median, 5 of the 189 trees change leaf and Spearman is 0.986. No sign flipped. The top-3 changed in 10% of perturbations, almost always due to ties, and 0.1% were problematic. All had gaps of 0.06 to 0.11, just above the tie threshold (0.05): the count depends on that threshold. With 10% perturbation: Spearman 0.970, 0.6% problematic and 2 of 10,000 versions with a sign flip. Weak point: the 5 factors shown to a lay reader change in 14% of them. In the high case, expenses (+0.167), revenue (+0.164) and volatility (+0.152) nearly tie for 4th to 6th place, and the top-5 changes in 60% of versions.
 
-## 5. Tempo
+## 5. Runtime
 
-Mediana de 3 repetições após aquecimento; notebook AMD Ryzen 7 5700U, 5,6 GB, Python 3.12.10, catboost 1.2.8, 2 threads; o path não tem amostra de referência.
+Median of 3 repetitions after warm-up; AMD Ryzen 7 5700U laptop, 5.6 GB, Python 3.12.10, catboost 1.2.8, 2 threads; the path-dependent has no reference sample.
 
-| Etapa | Tempo |
+| Step | Time |
 |---|---|
-| Preparação: importar, carregar modelo e dados (processo novo até a 1ª explicação: 1,3 s) | 0,8 s |
-| Explicar 1 empresa isolada (+ ~5 ms para montar a entrada) | 4,0 ms |
-| Explicar em lote de 1.000 | 0,16 ms por empresa |
-| Avaliar a fidelidade de 1 caso (seção 3) | 734 ms |
+| Setup: imports, load model and data (fresh process to 1st explanation: 1.3 s) | 0.8 s |
+| Explain 1 company alone (+ ~5 ms to build the input) | 4.0 ms |
+| Explain in a batch of 1,000 | 0.16 ms per company |
+| Evaluate fidelity for 1 case (section 3) | 734 ms |
 
-O custo por empresa depende do lote: acima de 61 empresas por chamada, o CatBoost pré-calcula todas as folhas e passa a só consultá-las (a chamada custa ~130–160 ms), sem mudar os valores. **Custo × qualidade:** o interventional (referência de 12.600) custa 93 ms isolado e 17 ms em lote. Reduzir a referência dele para 2.000 empresas corta o custo de 4 a 7 vezes, mas muda o top-3 em 4% dos casos; com 100 empresas, em 24%, e o resultado passa a depender do sorteio. **Limitação:** notebook com outros programas abertos; os absolutos valem só para esta máquina, e até as razões variam (com 8 threads, o interventional ficou 3 a 4× mais lento).
+Cost per company depends on batch size: above 61 companies per call, CatBoost precomputes all leaves and then only looks them up (the call costs ~130–160 ms), without changing the values. **Cost × quality:** the interventional (12,600 reference) costs 93 ms alone and 17 ms in a batch. Cutting its reference to 2,000 companies reduces cost 4 to 7 times but changes the top-3 in 4% of cases; with 100 companies, in 24%, and the result depends on the draw. **Limitation:** laptop with other programs open; absolute times hold only for this machine, and even the ratios vary (with 8 threads, the interventional was 3 to 4× slower).
 
-## 6. Crítica e melhoria
+## 6. Critique and improvement
 
-(i) **Dados sintéticos:** o alvo vem de uma fórmula com ruído e as relações são exatas, então os resultados valem para este modelo, não para crédito real. (ii) **Correlação:** a remoção independente cria empresas impossíveis e muda qual método parece mais fiel. Pedido e receita andam juntos (0,83), e o modelo parte o efeito do porte em +1,02 e −0,54 (caso baixo). Sete variáveis fora da fórmula do alvo recebem 7,6% da atribuição no teste. Nas despesas, que acompanham margem e porte, é uso como sinal indireto; nas demais, pode ser ruído. (O gerador só serviu a isso.) (iii) **Referência:** a do path é implícita, difícil de explicar a um leigo; uma pequena e sorteada muda a resposta. (iv) **Fidelidade × utilidade:** fidelidade alta mostra que a explicação acompanha o modelo, não que ajuda quem a lê; não testamos com leigos (faltou tempo e estrutura). (v) **Estabilidade:** a ordem geral se mantém, mas a lista de 5 fatores troca em quase empates. (vi) **Causalidade:** um fator alto descreve o modelo, não o que reduziria o risco real.
+(i) **Synthetic data:** the target comes from a noisy formula and relations are exact, so the results hold for this model, not for real credit. (ii) **Correlation:** independent removal creates impossible companies and changes which method looks more faithful. Amount requested and revenue move together (0.83), and the model splits the size effect into +1.02 and −0.54 (low case). Seven features absent from the target formula receive 7.6% of the attribution on the test set. For expenses, which track margin and size, this is use as an indirect signal; for the others, it may be noise. (The generator was used only for this check.) (iii) **Reference:** the path-dependent one is implicit and hard to explain to a lay reader; a small random one changes the answer. (iv) **Fidelity × usefulness:** high fidelity shows the explanation tracks the model, not that it helps the reader; we did not test with lay users (lack of time and structure). (v) **Stability:** the overall order holds, but the 5-factor list changes under near ties. (vi) **Causality:** a large factor describes the model, not what would reduce real risk.
 
-**Melhoria (hipótese a testar):** explicar por **grupos de variáveis definidos antes**, como capacidade de pagamento (receita, dívida, comprometimento, pedido, despesas, prazo), somando seus phi. Esperamos menos trocas por quase empate (despesas × receita), menos empresas impossíveis e menos itens para o leigo. Testaríamos refazendo as seções 3 e 4 com grupos e numa **avaliação com leigos**, para ver se entendem a explicação.
+**Improvement (hypothesis to test):** explain by **feature groups defined in advance**, such as repayment capacity (revenue, debt, debt burden, amount requested, expenses, term), summing their phi. We expect fewer swaps from near ties (expenses × revenue), fewer impossible companies and fewer items for the lay reader. We would test it by redoing sections 3 and 4 with groups and with **lay users**, to check whether they understand it.

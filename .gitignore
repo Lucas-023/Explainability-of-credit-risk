@@ -3,4 +3,4 @@ __pycache__/
 *.pyc
 relatorio/*.aux
 relatorio/*.log
-relatorio/relatorio.tex
+relatorio/*.tex
