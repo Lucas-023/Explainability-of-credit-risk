@@ -1,5 +1,7 @@
 # Explicabilidade de um modelo de risco de crédito — Desafio 1 (CloudWalk × IMPA Tech)
 
+**Autor:** Lucas Barcelos
+
 *Versão em português. Versão principal, em inglês: [README.md](README.md).*
 
 ## Visão geral

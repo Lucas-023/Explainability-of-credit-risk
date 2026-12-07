@@ -1,5 +1,7 @@
 # Explainability of a credit-risk model (Challenge 1)
 
+Lucas Barcelos — December 2026
+
 Provided CatBoost model (189 trees), synthetic data. `README.md` lists commands, seeds, ids and parameters. Parameters were fixed on the validation set before using the test set; later additions are flagged.
 
 ## 1. Method and scale

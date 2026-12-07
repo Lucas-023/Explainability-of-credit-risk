@@ -1,5 +1,7 @@
 # Explicabilidade de um modelo de risco de crédito (Desafio 1)
 
+Lucas Barcelos — dezembro de 2026
+
 Modelo CatBoost entregue (189 árvores), dados sintéticos. O `README_pt.md` traz comandos, sementes, ids e parâmetros. Os parâmetros foram fixados na validação antes de usar o teste; o que veio depois de ver o teste está indicado.
 
 ## 1. Método e escala

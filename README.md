@@ -1,5 +1,7 @@
 # Explainability of a credit-risk model — Challenge 1 (CloudWalk × IMPA Tech)
 
+**Author:** Lucas Barcelos
+
 *Main version, in English. Portuguese version: [README_pt.md](README_pt.md).*
 
 ## Overview
