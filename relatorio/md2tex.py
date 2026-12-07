@@ -26,7 +26,7 @@ out = [r'''\documentclass[10pt,a4paper]{article}
 \usepackage[margin=1.8cm]{geometry}\usepackage{fontspec}''' + BABEL + r'''
 \usepackage{tabularx,booktabs}\newcolumntype{Y}{>{\raggedright\arraybackslash}X}\setlength{\emergencystretch}{2em}
 \makeatletter\renewcommand\section{\@startsection{section}{1}{0pt}{6pt}{2pt}{\normalsize\bfseries}}\makeatother
-\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}\pagestyle{plain}
+\setlength{\parskip}{2pt}\setlength{\parindent}{0pt}\pagestyle{plain}
 \begin{document}''']
 i = 0
 while i < len(src):

@@ -32,7 +32,7 @@ THREADS = 2  # mesmo valor usado em predizer.py
 PARAMETROS_SHAP = {
     "type": "ShapValues",
     "model_output": "Raw",  # log-odds
-    "shap_calc_type": "Regular",  # cálculo exato (sem aproximação)
+    "shap_calc_type": "Regular",  # padrão: Shapley exato para a definição path-dependent (o modo "Exact" usa outra definição)
     "thread_count": THREADS,
 }
 

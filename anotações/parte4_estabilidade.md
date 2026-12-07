@@ -250,3 +250,5 @@ O interventional custa ~13× o path por explicação nesta configuração (lotes
 ## 9. Pendências
 
 Nenhuma da Parte 4. Para a Parte 6 (crítica): a fragilidade das últimas posições do top-5 (caso alto) é candidata natural à "melhoria que investigaria".
+
+> **Revisão (2026-12-07, revisão final do conselho):** Descrição corrigida no relatório: valores fora dos domínios são cortados no limite e versões que violam uma das 5 regras são sorteadas de novo (8,7%); nada é descartado. Os 14% (top-5 muda) são para δ = 5%; com δ = 10% seriam 23%. Acrescentada uma frase sobre plausibilidade: ±5% é variação mensal comum, mas mudar campos correlacionados de forma independente ainda gera combinações raras.

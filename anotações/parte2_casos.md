@@ -264,3 +264,5 @@ Os casos intermediário e alto ficam no limite superior dos seus grupos, porque 
 
 
 > **Revisão (2026-12-07):** o risco do caso baixo é 6,449% e o p10 é 6,448%; ambos arredondam para **6,4%** (antes estava 6,5%, arredondamento duplo a partir de 6,45%). Corrigido no relatório e nesta anotação.
+
+> **Revisão (2026-12-07, revisão final do conselho):** A frase "as 2 faixas fora do intervalo erram em sentidos opostos" saiu do relatório porque sugeria ausência de viés: no risco baixo o modelo superestima um pouco (faixas 0–2 abaixo do previsto; perto do caso baixo atrasaram 4 em 100 contra 6,4% previstos). A correlação despesas × receita (0,91) é de Spearman.

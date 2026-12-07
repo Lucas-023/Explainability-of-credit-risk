@@ -48,4 +48,4 @@ teste_inteiro (n = 2700)
   no top-5, por variável: {'despesas_fixas_mensais': '4.4%', 'ticket_medio': '2.2%', 'setor': '0.0%', 'percentual_vendas_cartao': '0.1%', 'prazo_meses': '0.0%', 'canal_origem': '0.0%', 'consultas_credito_6m': '0.1%'}
 
 Três casos: {"baixo": {"id": "S0007173", "frac_abs_phi_fora": 0.0943528565211756, "fora_no_top5": []}, "intermediario": {"id": "S0016371", "frac_abs_phi_fora": 0.07056213652555217, "fora_no_top5": []}, "alto": {"id": "S0005455", "frac_abs_phi_fora": 0.1385034093689982, "fora_no_top5": ["despesas_fixas_mensais"]}}
-Correlações no treino: {'despesas/receita x margem': -0.436, 'despesas x receita (porte)': 0.912, 'consultas x comprometimento': 0.365, 'consultas x atrasos': 0.189}
+Correlações no treino: {'despesas/receita x margem': -0.436, 'despesas x receita (porte)': 0.912, 'valor pedido x receita (porte)': 0.829, 'consultas x comprometimento': 0.365, 'consultas x atrasos': 0.189}

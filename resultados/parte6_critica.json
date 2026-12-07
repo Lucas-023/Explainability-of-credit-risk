@@ -132,6 +132,7 @@
   "correlacoes_treino_spearman": {
     "despesas/receita x margem": -0.43635644061339135,
     "despesas x receita (porte)": 0.911551968828028,
+    "valor pedido x receita (porte)": 0.8293133858654886,
     "consultas x comprometimento": 0.3654460781216857,
     "consultas x atrasos": 0.18900678186695946
   }

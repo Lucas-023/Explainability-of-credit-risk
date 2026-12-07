@@ -133,3 +133,5 @@ O que isso mostra: a explicação é fiel ao **modelo**, e o modelo usa proxies.
 ## 9. Pendências
 
 - Nenhuma nesta parte. Próximos passos do projeto: relatório (≤ 2 páginas, a partir das seções "texto-base" de cada parte), README com comandos, sementes, ids e ambiente, e a revisão final dos textos leigos e das figuras.
+
+> **Revisão (2026-12-07, revisão final do conselho):** A correlação pedido × receita citada no relatório (0,83) é de Spearman (Pearson 0,78), agora salva por `parte6_critica.py` em `correlacoes_treino_spearman`. A frase "o gerador só serviu a isso" foi corrigida: uma das 5 regras de plausibilidade (Partes 3 e 4) também vem do gerador.

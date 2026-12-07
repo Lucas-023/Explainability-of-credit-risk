@@ -228,3 +228,5 @@ A correlação de Spearman compara a **ordem** de duas listas: troca cada valor 
 
 - Comparação oficial path vs interventional **no teste** (depois de escolher os 3 casos na Parte 2).
 - Apagar o arquivo `pd` na raiz do pacote. É um print de tela criado sem querer pelo comando `import` do ImageMagick, quando código Python foi colado no bash.
+
+> **Revisão (2026-12-07, revisão final do conselho):** O modo `Regular` dá valores de Shapley exatos para a definição path-dependent; o CatBoost tem também um modo `Exact`, com outra definição, que aqui dá valores diferentes (em 200 casos do teste: diferença média 0,016, máx. 0,19; top-3 muda em 30,5%; no caso baixo o pedido vale +1,21 em vez de +1,02) e fica próximo do interventional. Não foi usado nem investigado; "exato" nesta anotação significa exato para a definição path-dependent. O relatório também passou a dizer que o path foi escolhido nesta parte, antes do teste, e que as seções 3 a 5 confirmam a escolha no teste. A base (−1,37 ≈ 20%) é o ponto de partida do modelo, não a empresa típica (a prevalência é 24,5%).

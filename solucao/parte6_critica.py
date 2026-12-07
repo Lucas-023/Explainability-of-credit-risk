@@ -92,6 +92,7 @@ def main() -> None:
         "despesas/receita x margem": float(pd.Series(t.despesas_fixas_mensais / t.receita_mensal)
                                            .corr(t.margem_liquida, method="spearman")),
         "despesas x receita (porte)": float(t.despesas_fixas_mensais.corr(t.receita_mensal, method="spearman")),
+        "valor pedido x receita (porte)": float(t.valor_solicitado.corr(t.receita_mensal, method="spearman")),
         "consultas x comprometimento": float(t.consultas_credito_6m.corr(t.comprometimento_receita,
                                                                          method="spearman")),
         "consultas x atrasos": float(t.consultas_credito_6m.corr(t.atrasos_12m, method="spearman")),

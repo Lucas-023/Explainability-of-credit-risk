@@ -385,3 +385,5 @@ teto = raiz( 1 − média(erro-padrão²) / variância(efeito medido) )
 ## 10. Pendências
 
 Nenhuma. Feitos nesta parte: níveis 1 e 2 (5.6 e 5.7), sensibilidade às regras do dicionário (5.6), ruído da média dos vizinhos (5.7) e top-5 sem cancelamento (5.5, post hoc).
+
+> **Revisão (2026-12-07, revisão final do conselho):** O "erro relativo" é média do |real − soma dos phi| / média do |real|. No condicional, 0,39 é um erro (o controle embaralhado dá 0,94), não um efeito "que faltou"; a frase "parte é ruído dos vizinhos" saiu, porque o ruído da média explica muito pouco (o teto de correlação por ruído é ~0,987).

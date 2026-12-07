@@ -262,3 +262,5 @@ Não mede:
 ## 9. Pendências
 
 - Nenhuma.
+
+> **Revisão (2026-12-07, revisão final do conselho):** Reduzir a referência do interventional de 12.600 para 2.000 corta o custo 3,9× (n = 1), 3,3× (n = 10 e 100) e 6,9× (n = 1.000): a faixa correta é **3 a 7×**, não 4 a 7×. Acima de 61 empresas, a chamada do path custa ~120–160 ms até n = 1.000 (sonda: 120–161 ms), não ~130–160.
